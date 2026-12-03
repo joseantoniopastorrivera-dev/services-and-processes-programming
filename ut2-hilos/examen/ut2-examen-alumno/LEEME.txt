@@ -1,0 +1,43 @@
+EXAMEN RA2 · PARTE PRÁCTICA · OPERACIÓN VENGADORES
+==================================================
+
+CÓMO ABRIRLO EN INTELLIJ
+1. Descomprime el zip.
+2. En IntelliJ: File > Open... y selecciona la carpeta UT2_Examen_Alumno
+   (la que contiene este fichero).
+3. Si aparece el aviso "Project JDK is not defined" o "Setup SDK", pulsa en él
+   y elige tu JDK (versión 11 o superior).
+
+CLASES QUE TIENES QUE COMPLETAR (tienen un // TODO)
+  Paquete PSP.c1 (ejercicio C1 · El mensaje de Hydra):
+    Analista            C1 a)
+    AnalisisParalelo    C1 b) y c)
+    Jarvis              C1 c)
+    Escaner             YA ESTÁ HECHA: no la modifiques
+    mensaje_hydra.txt   fichero con el mensaje (en la carpeta del proyecto)
+    AnalisisSecuencial  YA ESTÁ HECHA: ejecútala para comparar
+  Paquete PSP.c2 (ejercicio C2 · Operación Guantelete):
+    MisionViaje, MisionTrajes, MisionGuantelete,
+    MisionGemas y MisionChasquido   C2 a)
+    OperacionParalela   C2 b) y c) (respuesta en el comentario inicial)
+    Laboratorio y OperacionSecuencial YA ESTÁN HECHAS: no las modifiques
+  Paquete PSP.c3 (ejercicio C3 · El quinjet):
+    Quinjet             C3 a)
+    Reclutador          C3 b)
+    Reclutamiento       C3 c)
+    Voluntario          YA ESTÁ HECHA: no la modifiques
+
+CONFIGURACIONES DE EJECUCIÓN (desplegable junto al botón de ejecutar)
+  C1 · Análisis secuencial
+  C1 · Análisis paralelo
+  C2 · Operación secuencial
+  C2 · Operación paralela
+  C3 · Reclutamiento
+
+IMPORTANTE
+- Con hilos, el resultado puede cambiar de una ejecución a otra:
+  ejecuta cada programa varias veces.
+- Escribe tu nombre en el comentario inicial de cada clase que completes.
+
+ENTREGA
+- Un zip con el proyecto completo, SIN la carpeta bin.
