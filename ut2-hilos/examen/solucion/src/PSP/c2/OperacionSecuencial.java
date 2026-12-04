@@ -1,4 +1,4 @@
-package RA2_PSP.c2;
+package PSP.c2;
 
 /**
  * Versión secuencial de la Operación Guantelete (YA HECHA, no hay que modificarla).

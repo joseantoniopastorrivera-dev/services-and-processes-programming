@@ -1,4 +1,4 @@
-package RA2_PSP.c2;
+package PSP.c2;
 
 /**
  * C2 a) Misión del equipo: recuperar las gemas.

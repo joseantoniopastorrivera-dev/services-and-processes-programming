@@ -1,4 +1,4 @@
-package RA2_PSP.c3;
+package PSP.c3;
 
 /**
  * Voluntario (YA HECHA, no hay que modificarla).

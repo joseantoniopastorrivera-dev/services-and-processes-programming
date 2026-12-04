@@ -1,4 +1,4 @@
-package RA2_PSP.c3;
+package PSP.c3;
 
 /**
  * C3 c) Reclutamiento: los cuatro reclutadores llenan el MISMO quinjet a la vez.

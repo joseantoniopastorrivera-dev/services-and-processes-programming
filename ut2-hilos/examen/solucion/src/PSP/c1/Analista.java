@@ -1,4 +1,4 @@
-package RA2_PSP.c1;
+package PSP.c1;
 
 import java.util.Arrays;
 

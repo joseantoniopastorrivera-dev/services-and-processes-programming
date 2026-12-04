@@ -1,4 +1,4 @@
-package RA2_PSP.c2;
+package PSP.c2;
 
 /**
  * Laboratorio de los Vengadores (YA HECHO, no hay que modificarlo).

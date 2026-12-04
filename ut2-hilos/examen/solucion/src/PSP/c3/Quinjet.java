@@ -1,4 +1,4 @@
-package RA2_PSP.c3;
+package PSP.c3;
 
 /**
  * C3 a) El quinjet que lleva a los voluntarios a Nueva York (SOLUCIÓN).
