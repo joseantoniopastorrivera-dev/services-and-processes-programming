@@ -1,4 +1,4 @@
-package RA2_PSP.c1;
+package PSP.c1;
 
 /**
  * C1 c) JARVIS: informa cada 300 ms hasta que lo interrumpen.

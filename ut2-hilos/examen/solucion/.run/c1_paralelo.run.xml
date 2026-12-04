@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="C1 · Análisis paralelo" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="RA2_PSP.c1.AnalisisParalelo" />
+    <option name="MAIN_CLASS_NAME" value="PSP.c1.AnalisisParalelo" />
     <module name="RA2_Examen_Solucion" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <method v="2">

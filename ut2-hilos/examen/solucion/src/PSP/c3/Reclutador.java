@@ -1,4 +1,4 @@
-package RA2_PSP.c3;
+package PSP.c3;
 
 /**
  * C3 b) Reclutador: atiende a sus voluntarios uno detrás de otro e intenta embarcarlos

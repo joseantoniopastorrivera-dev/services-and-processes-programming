@@ -1,4 +1,4 @@
-package RA2_PSP.c2;
+package PSP.c2;
 
 /*
  * C2 c) ¿Por qué no baja de 4 segundos?
