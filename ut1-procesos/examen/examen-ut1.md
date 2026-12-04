@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD036 -->
 # Examen UT1 (RA1) · PSP · 09/11/2026
 
 > **Enunciado real**, transcrito de las fotos del examen (8 páginas) y de la **solución oficial del test** que publicó el profesor. Sustituye al antiguo `enunciado-reconstruido.md`.
@@ -20,7 +21,7 @@
 **Cabecera:** Ciclo DAM · Módulo Programación de Servicios y Procesos · Examen RA 1 · Curso 2026/2027 · Grupo DAM2 · Fecha 09/11/2026.
 
 | Parte | Puntos | Qué es |
-|---|---|---|
+| --- | --- | --- |
 | **A** · Tipo test | 2,5 | 20 preguntas, una sola respuesta correcta |
 | **B** · Análisis de código | 2 | B1 (0,5) · B2 (0,75) · B3 (0,75). No se escriben programas |
 | **Práctica** | 5,5 | C1 (2) · C2 (3,5) en el PC, con IntelliJ |
@@ -28,12 +29,13 @@
 
 **Test:** cada acierto suma **1**, cada error **resta 1/3** y las preguntas sin responder **no suman ni restan**. La nota se pondera sobre 2,5:
 
-```
+```text
 nota del test = (aciertos − errores / 3) / 20 × 2,5      (mínimo 0)
 ejemplo: 11 aciertos, 3 errores, 6 en blanco → (11 − 1) / 20 × 2,5 = 1,25
 ```
 
 **Parte práctica · instrucciones del examen:**
+
 - **Estructura:**
   - **C1 · Ejecutor de tareas (2 puntos):** lanzar un proceso, redirigir su salida, esperarlo con un tiempo límite e interpretar su código de salida.
   - **C2 · Analizador de notas en paralelo (3,5 puntos):** lanzar varios procesos en paralelo, comunicarse con ellos y combinar sus resultados.
@@ -42,6 +44,7 @@ ejemplo: 11 aciertos, 3 errores, 6 en blanco → (11 − 1) / 20 × 2,5 = 1,25
 - **Entrega:** todos los `.java` correctamente nombrados y guardados en la carpeta del proyecto, comprimido en **`Apellidos_Nombre.zip`**, **sin la carpeta `bin`**. Se sube al aula virtual a través del **cuestionario** habilitado.
 
 **Otras consideraciones:**
+
 - Prohibidos los aparatos electrónicos (móviles, smartwatch…), los materiales no permitidos y copiar: la calificación sería un **0**.
 - **Sin acceso a Internet ni herramientas de inteligencia artificial.**
 - Cada alumno usa su propio material; no se presta nada.
@@ -54,120 +57,140 @@ ejemplo: 11 aciertos, 3 errores, 6 en blanco → (11 − 1) / 20 × 2,5 = 1,25
 > 20 preguntas con una sola respuesta correcta. Apunta tus respuestas en la tabla del final de esta parte.
 
 **1.** ¿Qué es la programación concurrente?
+
 - a) Varios procesos que avanzan a la vez y colaboran en una tarea
 - b) Ejecutar un programa más rápido con un procesador más potente
 - c) Programar una aplicación combinando varios lenguajes de programación
 - d) Ejecutar los procesos uno detrás de otro, esperando a que acabe el anterior
 
 **2.** Un ordenador con un solo núcleo reproduce música mientras descarga un fichero. ¿Cómo es posible?
+
 - a) Los dos procesos usan el núcleo en el mismo instante
 - b) La descarga se ejecuta en un servidor externo
 - c) El sistema operativo alterna los procesos mediante cambios de contexto
 - d) No es posible: hacen falta al menos dos núcleos
 
 **3.** ¿Cuál de estos es un ámbito típico de la programación concurrente?
+
 - a) Un programa que suma dos números introducidos por teclado y termina
 - b) Un fichero de texto con la lista de la compra
 - c) Una calculadora que realiza una única operación
 - d) Un servidor web que atiende a muchos usuarios a la vez
 
 **4.** Un editor de vídeo usa los 8 núcleos del ordenador para exportar un vídeo. Es un ejemplo de programación…
+
 - a) distribuida
 - b) paralela
 - c) secuencial
 - d) cooperativa
 
 **5.** Un proyecto científico reparte un cálculo entre miles de ordenadores conectados por Internet. Es programación…
+
 - a) paralela en un sistema fuertemente acoplado
 - b) distribuida
 - c) concurrente en un solo procesador
 - d) secuencial
 
 **6.** Compilas `Hijo.java` y ejecutas dos veces a la vez `java -cp bin PSP.Hijo`. ¿Cuántos procesos de `Hijo` hay?
+
 - a) 2
 - b) 1
 - c) 3
 - d) Ninguno: un `.class` no se puede ejecutar
 
 **7.** ¿Qué ejecuta realmente el código de `Hijo.class`?
+
 - a) El procesador, directamente, igual que un fichero `.exe` de Windows
 - b) El compilador `javac`, que lo vuelve a compilar en cada ejecución
 - c) El sistema operativo, que lo carga en memoria sin intermediarios
 - d) La máquina virtual de Java (`java`)
 
 **8.** Un programa está parado en `sc.nextLine()` esperando a que el usuario escriba. ¿En qué estado está?
+
 - a) Listo
 - b) En ejecución
 - c) Bloqueado
 - d) Terminado
 
 **9.** El planificador de tiempo compartido le quita la CPU a un proceso porque se le ha acabado su cuanto. ¿A qué estado pasa?
+
 - a) Listo
 - b) Bloqueado
 - c) Terminado
 - d) Nuevo
 
 **10.** ¿Qué guarda el sistema operativo al hacer un cambio de contexto?
+
 - a) Una copia del código fuente del programa
 - b) El estado del proceso, los registros del procesador y la información de memoria
 - c) El PID y el nombre del programa, para volver a encontrarlo
 - d) Nada: el proceso vuelve a empezar desde el principio
 
 **11.** ¿Por qué se dice que el cambio de contexto tiene un coste?
+
 - a) Porque borra la memoria del proceso y hay que volver a cargarla desde el disco
 - b) Porque obliga a recompilar el programa antes de devolverle la CPU
 - c) Porque reinicia el proceso y se pierde el trabajo hecho hasta entonces
 - d) Mientras se hace, la CPU no avanza en ningún proceso
 
 **12.** En la planificación apropiativa…
+
 - a) solo se cambia de proceso cuando el que se ejecuta termina o se queda bloqueado
 - b) todos los procesos tienen la misma prioridad y se turnan por cuantos de tiempo
 - c) el usuario decide qué proceso se ejecuta
 - d) un proceso más prioritario puede quitar la CPU al que se está ejecutando
 
 **13.** ¿Quién crea un proceso nuevo?
+
 - a) El propio proceso, que se crea a sí mismo al ejecutarse
 - b) El hardware del ordenador, sin que intervenga el sistema operativo
 - c) Siempre el SO, a petición de otro proceso (el padre)
 - d) El compilador, al generar el `.class`
 
 **14.** ¿Qué contiene la cola de procesos preparados?
+
 - a) Los procesos listos que esperan a que se les asigne la CPU
 - b) Los procesos que esperan una operación de entrada/salida
 - c) Los procesos que ya han terminado
 - d) Los programas en disco que aún no se han ejecutado
 
 **15.** ¿Qué comparten los hilos de un mismo proceso?
+
 - a) La pila de llamadas, que es común a todos ellos
 - b) La memoria del proceso
 - c) El código fuente, pero no los datos
 - d) El teclado y la pantalla, pero no la memoria
 
 **16.** Un programa Java en ejecución tiene 3 hilos trabajando. ¿Cuántos PID tiene?
+
 - a) 3
 - b) 4
 - c) 1
 - d) Ninguno
 
 **17.** Comparado con crear un proceso, crear un hilo es…
+
 - a) más ligero
 - b) más costoso
 - c) igual de costoso
 - d) más costoso, aunque solo en Windows
 
 **18.** Un hilo modifica por error una variable compartida. ¿A quién afecta?
+
 - a) Al hilo que la ha modificado, porque cada hilo trabaja con su copia
 - b) A los demás procesos del sistema
 - c) A ninguno, porque Java protege automáticamente las variables compartidas
 - d) A todos los hilos del proceso
 
 **19.** ¿Por qué los navegadores ejecutan cada pestaña en un proceso distinto y no en un hilo?
+
 - a) Porque un proceso consume menos memoria que un hilo
 - b) Por aislamiento: si una pestaña falla, el resto sigue funcionando
 - c) Porque entre procesos es más fácil compartir datos
 - d) Porque el SO no deja crear hilos
 
 **20.** ¿Cómo se pasan datos normalmente procesos e hilos?
+
 - a) Procesos: la memoria compartida; hilos: ficheros
 - b) Los dos, mediante la memoria compartida del sistema operativo
 - c) Procesos: flujos, ficheros o tuberías; hilos: la memoria compartida
@@ -176,7 +199,7 @@ ejemplo: 11 aciertos, 3 errores, 6 en blanco → (11 − 1) / 20 × 2,5 = 1,25
 **Hoja de respuestas**
 
 | Pregunta | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Respuesta | | | | | | | | | | |
 | **Pregunta** | **11** | **12** | **13** | **14** | **15** | **16** | **17** | **18** | **19** | **20** |
 | Respuesta | | | | | | | | | | |
@@ -341,11 +364,11 @@ En un comentario al principio de la clase `Padre`, explica en 5-10 líneas qué 
 ### Parte A · plantilla oficial
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a | c | d | b | b | a | d | c | a | b | d | d | c | a | b | c | a | d | b | c |
 
 | Nº | Respuesta | Por qué (y la trampa) |
-|---|---|---|
+| --- | --- | --- |
 | 1 | a | Concurrente = varios procesos que progresan a la vez (real o aparente) y **colaboran**. La d es la secuencial |
 | 2 | c | Un núcleo no da paralelismo real: el SO reparte la CPU en turnos cortos con **cambios de contexto** y parece simultáneo. La a es imposible con un núcleo |
 | 3 | d | Un servidor web atiende muchas peticiones a la vez. El resto son programas secuenciales sencillos (o ni siquiera programas) |
@@ -381,7 +404,7 @@ D: false
 ```
 
 | Línea | Por qué |
-|---|---|
+| --- | --- |
 | `A: false` | `waitFor(1, SECONDS)` espera **como máximo** 1 s y devuelve un **boolean** (¿terminó?). `sleep 3` dura 3 s: no ha terminado → `false`. El padre **no** se queda esperando más |
 | `B: true` | Ha pasado 1 s de 3: el hijo **sigue vivo** |
 | `C: 143` | `destroy()` envía **SIGTERM** y **no espera**. `waitFor()` **sin argumentos** sí bloquea hasta que muere y devuelve el **código de salida**: 128 + 15 (SIGTERM) = **143**. Distinto de 0 porque no terminó por sí mismo. (En Windows sería 1, y además allí no existe `sleep`) |
@@ -470,7 +493,7 @@ Los avisos de los grupos salen **mezclados y en distinto orden** en cada ejecuci
 **Datos de prueba:**
 
 | Fichero | Contenido | Válidas | Resultado |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `grupoA.txt` | `7.5`, `8`, `6.25`, `9`, `5.5` | 5 | media 7,25 · máx 9 · mín 5,5 |
 | `grupoB.txt` | `4`, `siete`, `10`, `11`, `3.5`, `-1`, `6` | 4 | media 5,875 → «5.88» · máx 10 · mín 3,5 |
 | `grupoC.txt` | `no presentado`, línea vacía, `NP` | 0 | código 2 |
@@ -480,7 +503,7 @@ Media global con `CANTIDAD × MEDIA`: (5 · 7,25 + 4 · 5,88) / 9 = **6,64**. La
 **Decisiones que hay que saber justificar (puntúan en «requisitos», «comentado» y «manejo de errores»):**
 
 | Decisión | Por qué |
-|---|---|
+| --- | --- |
 | `waitFor(n, TimeUnit.SECONDS)` en C1 | Devuelve **boolean**; el código se pide después con `waitFor()` (o `exitValue()`) |
 | `destroy()` + `waitFor()` | `destroy()` **no espera**; el `waitFor()` posterior da el código real (143). Con margen de 2 s y `destroyForcibly()` por si ignora el SIGTERM |
 | `redirectOutput(new File("tarea.log"))` | `new File` = **sobrescribe** (lo que pide el enunciado) |

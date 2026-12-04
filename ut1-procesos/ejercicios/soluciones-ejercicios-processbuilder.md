@@ -21,7 +21,7 @@ java -cp bin PSP.Ejercicio4
 ### Ejercicio 1. Mi primer proceso
 
 | | Calculadora | Editor |
-|---|---|---|
+| --- | --- | --- |
 | macOS (enunciado) | `open -a Calculator` | `open -a TextEdit` |
 | **Linux** | `gnome-calculator` (GNOME) · `kcalc` (KDE) | `gnome-text-editor` / `gedit` (GNOME) · `kate` (KDE) |
 | **Windows** | `calc.exe` | `notepad.exe` |
@@ -56,7 +56,7 @@ Thread.sleep(30000);
 **Reflexión — comprobar los PID:**
 
 | Linux | Windows |
-|---|---|
+| --- | --- |
 | `ps -ef \| grep java` · `ps -ef \| grep calc` | `tasklist \| findstr java` · `tasklist \| findstr -i calc` |
 
 El PID de Java coincide siempre. El de la calculadora **puede no coincidir**:
@@ -161,7 +161,7 @@ for (Process p : procesos) p.waitFor();
 Salida real:
 
 | | Windows (PowerShell `Start-Sleep`) | ✅ Linux (`sleep`) |
-|---|---|---|
+| --- | --- | --- |
 | Versión A (secuencial) | 10,48 s | 9,07 s |
 | Versión B (paralela) | 5,60 s | 5,01 s |
 
@@ -180,7 +180,7 @@ System.out.println(hijo.waitFor());   // 42
 Salida real (Windows y Linux):
 
 | `System.exit(...)` | Windows (real) | ✅ Linux (real) |
-|---|---|---|
+| --- | --- | --- |
 | 0 · 5 · 42 | 0 · 5 · 42 | 0 · 5 · 42 |
 | 300 | 300 | **44** |
 | -1 | -1 | **255** |
@@ -227,7 +227,7 @@ if (!p.waitFor(2, TimeUnit.SECONDS)) {       // en Linux NO termina: ignora SIGT
 ```
 
 | | `destroy()` | `destroyForcibly()` | Código |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ✅ **Linux** (real) | SIGTERM, que el `trap '' TERM` **ignora** → sigue vivo (`¿Ha terminado con destroy()?: false`) | SIGKILL (9): **no se puede ignorar** | **137** = 128 + 9 |
 | **Windows** (real) | Ya lo termina: no hay señales que ignorar | Igual que `destroy()` | 1 |
 
@@ -282,7 +282,7 @@ En Ubuntu, `sh` es en realidad `dash` (por eso aparece `/usr/bin/dash`).
 Menú en bucle: lanzar, listar, terminar por PID, **terminar cualquier proceso del sistema (ampliación)** y salir.
 
 | Opción | Claves de la solución |
-|---|---|
+| --- | --- |
 | Lanzar | `linea.split("\\s+")` → `new ProcessBuilder(partes).start()`; se guarda el `Process` y su comando en dos `ArrayList` con el mismo índice |
 | Listar | `isAlive()`; si ya terminó, `exitValue()` (sin `isAlive()` antes lanzaría excepción) |
 | Terminar por PID | Busca el `Process` con ese `pid()`; `destroy()` y, si en 2 s no ha terminado, `destroyForcibly()`. Si el PID no es suyo, avisa |
@@ -322,7 +322,7 @@ Para probar la ampliación en Linux: en otra terminal, `sleep 300 &` y `echo $!`
 ## Chuleta de métodos del enunciado
 
 | Clase | Método | Qué hace |
-|---|---|---|
+| --- | --- | --- |
 | ProcessBuilder | `new ProcessBuilder(String...)` | Prepara un comando y sus argumentos |
 | ProcessBuilder | `command(...)` / `command()` | Cambia o consulta el comando |
 | ProcessBuilder | `directory(File)` | Carpeta de trabajo del proceso |

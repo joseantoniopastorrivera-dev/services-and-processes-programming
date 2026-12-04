@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD038 -->
 # Soluciones · Comunicación entre procesos (UT1)
 
 > Enunciados: `ejercicios-comunicacion-entre-procesos/ut1-ej-comprocesos.pdf`. Código: [`../soluciones/comunicacion/src/PSP/`](../soluciones/comunicacion/src/PSP/), basado en la solución del profesor (`UT1_Comunicacion_Solucion.zip`) y ampliado con la versión de **Windows**.
@@ -12,10 +13,10 @@ javac -encoding UTF-8 -d bin src/PSP/*.java
 java -cp bin PSP.Ejercicio05 gato datos/texto.txt
 ```
 
-### Recordatorio del enunciado
+## Recordatorio del enunciado
 
 | Quiero... | Uso |
-|---|---|
+| --- | --- |
 | Leer la salida del hijo | `getInputStream()` + `BufferedReader` |
 | Leer los errores del hijo | `getErrorStream()` o `redirectErrorStream(true)` |
 | Enviar datos y terminar | `getOutputStream()` + `PrintWriter` + `close()` |
@@ -41,7 +42,7 @@ System.out.println("Código de salida: " + p.waitFor());
 ```
 
 | | Comando |
-|---|---|
+| --- | --- |
 | Linux | `echo Hola desde el hijo` |
 | Windows | `cmd /c echo Hola desde el hijo`, con **cada palabra como argumento aparte** |
 
@@ -60,7 +61,7 @@ Salida real (Windows): `Usuario desktop-ivbhl4h\usuario en el equipo DESKTOP-IVB
 ### Ejercicio 3. Saludo según la hora
 
 | | Comando |
-|---|---|
+| --- | --- |
 | Linux | `date +%H` |
 | Windows | `powershell -NoProfile -Command "Get-Date -Format HH"` (el `date` de `cmd` no admite formato) |
 
@@ -71,7 +72,7 @@ Si llega una hora por `args`, se usa esa para probar todas las franjas. Salida r
 ### Ejercicio 4. Los 5 más grandes
 
 | | Comando |
-|---|---|
+| --- | --- |
 | Linux | `ls -S /usr/bin` |
 | Windows | `cmd /c dir /b /o-s /a-d C:\Windows\System32` (`/b` solo nombres · `/o-s` por tamaño descendente · `/a-d` sin carpetas) |
 
@@ -115,7 +116,7 @@ En Linux no sale «(el hijo sigue vivo…)» y el código es **0**: `/usr/bin` t
 ### Ejercicio 5. Buscador con grep
 
 | | Comando | Códigos |
-|---|---|---|
+| --- | --- | --- |
 | Linux | `grep -n palabra fichero` | 0 encontrado · 1 no encontrado · **2 error** |
 | Windows | `findstr /n palabra fichero` | 0 encontrado · 1 no encontrado **o** error → se mira si hubo algo en stderr |
 
@@ -188,7 +189,7 @@ String resultado = salida.readLine();
 ```
 
 | | Comando |
-|---|---|
+| --- | --- |
 | Linux | `bc -l` (`-l`: decimales y funciones matemáticas): `2^10` → `1024`, `7/2` → `3.50000000000000000000` |
 | Windows | No hay `bc`. Se usa PowerShell leyendo de su entrada (`powershell -NoProfile -NonInteractive -Command -`), **con otra sintaxis**: `7/2` → `3,5`, potencia `[math]::Pow(2,10)` → `1024` (en PowerShell `^` no es potencia) |
 
@@ -281,6 +282,7 @@ Bronce: Elena (8.9)
 ```
 
 **Reflexión:**
+
 - Comando equivalente: `sort -t, -k2 -rn < datos/notas.csv > datos/notas_ordenadas.csv`.
 - Sin la `n` se ordena como **texto**, carácter a carácter: `"10"` va **detrás** de `"5.1"` porque `'1' < '5'`. Un 10 quedaría el último en vez del primero.
 - En Windows no vale el `sort` del sistema (no ordena por campos): se usa `C:/Program Files/Git/usr/bin/sort.exe`.
@@ -329,7 +331,7 @@ Las 5 palabras más frecuentes:
 ```
 
 | Proceso | Qué aporta |
-|---|---|
+| --- | --- |
 | `tr -cs 'A-Za-z' '\n'` | Todo lo que no es letra → salto de línea (`-c` complemento, `-s` sin repetidos): una palabra por línea |
 | `sort -u` | Ordena y quita duplicados |
 | `wc -l` | Cuenta líneas = palabras distintas |
@@ -358,6 +360,7 @@ El paralelo es 2,0 veces más rápido
 ✅ Salida real (Linux, VM con **2 núcleos**): mismos recuentos (602489 = 216816 + 196033 + 189640), `Secuencial: 4385 ms · Paralelo: 2619 ms · 1,7 veces más rápido`. Con 2 núcleos, tres hijos no pueden ir a la vez: el techo teórico es ×2.
 
 **Reflexión:**
+
 - **No es 3 veces más rápido** porque: (1) cada hijo arranca una JVM (tiempo fijo que no se reparte); (2) los rangos **no cuestan lo mismo**: comprobar números grandes cuesta más (más divisores hasta la raíz), así que el último hijo tarda más y el total depende del **más lento**; (3) el SO y otros procesos también usan núcleos.
 - **Cada hijo encuentra menos primos que el anterior** porque los primos son cada vez **más escasos** al crecer los números (alrededor de n hay aproximadamente 1 primo de cada ln(n) números).
 - `(long) i * i` evita el **desbordamiento** de `int` al elevar al cuadrado números grandes.
@@ -383,7 +386,7 @@ Con 100 números, la búsqueda binaria acierta **siempre en 7 intentos como máx
 ## Linux frente a Windows en estos ejercicios
 
 | Ej. | Linux (examen) | Windows (casa) |
-|---|---|---|
+| --- | --- | --- |
 | 1 | `echo Hola desde el hijo` | `cmd /c echo Hola desde el hijo` (palabras sueltas) |
 | 2 | `whoami`, `hostname` | Igual |
 | 3 | `date +%H` | `powershell ... Get-Date -Format HH` |

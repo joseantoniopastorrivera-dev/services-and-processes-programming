@@ -27,7 +27,7 @@
 ## 1. Programa, proceso y ejecutable
 
 | Concepto | Qué es | Ejemplo |
-|---|---|---|
+| --- | --- | --- |
 | **Programa** | Lo que hay **en disco**: instrucciones + datos. Es algo **estático**. | `gnome-calculator`, `Ejercicio1.class` |
 | **Proceso** | Un programa **en ejecución**. Es algo **dinámico**: nace, cambia de estado y muere. | La calculadora abierta, con PID 4321 |
 | **Ejecutable** | Fichero con la información para que el SO cree un proceso a partir del programa | `.exe` en Windows, binarios ELF en Linux |
@@ -58,7 +58,7 @@ java -cp bin PSP.Ejercicio1              # ejecutar: la JVM carga la clase PSP.E
 **Ver los procesos del sistema:**
 
 | | Linux | Windows |
-|---|---|---|
+| --- | --- | --- |
 | Lista de procesos | `ps -ef` · `top` · `htop` | `tasklist` · Administrador de tareas |
 | Árbol de procesos | `pstree -p` | Process Explorer (Sysinternals) |
 | Buscar uno | `ps -ef \| grep java` | `tasklist \| findstr java` |
@@ -76,7 +76,7 @@ java -cp bin PSP.Ejercicio1              # ejecutar: la JVM carga la clase PSP.E
 > El cambio de contexto **no es gratis**: el tiempo total incluye ejecutar cada proceso **más** los cambios de contexto **más** lo que tarda el planificador del SO en decidir.
 
 | Término | Idea | Ejemplo en la UT1 |
-|---|---|---|
+| --- | --- | --- |
 | **Programación concurrente** | Varios procesos que se ejecutan **a la vez durante un intervalo** (de verdad o intercalados) y **colaboran**: necesitan **comunicarse** y **sincronizarse** | Padre e hijo que se pasan datos (ejercicios de comunicación) |
 | **Programación paralela** | Concurrente **en varios procesadores a la vez** para acabar antes | Ejercicio 14: contar primos con 3 hijos en paralelo |
 | **Programación distribuida** | Los procesos están en **varios ordenadores** conectados por red | Lo veremos con *sockets* |
@@ -84,7 +84,7 @@ java -cp bin PSP.Ejercicio1              # ejecutar: la JVM carga la clase PSP.E
 Sistemas multiprocesador:
 
 | Tipo | Memoria | Ejemplo |
-|---|---|---|
+| --- | --- | --- |
 | **Fuertemente acoplados** | **Compartida** por todos los procesadores (bus común). Pueden ser **simétricos** (todos iguales) o **asimétricos** (maestro-esclavo) | Tu portátil con varios núcleos |
 | **Débilmente acoplados** | Cada procesador tiene **su propia memoria** y su E/S | Un clúster |
 | **Distribuidos** | Equipos independientes y heterogéneos en red: muy escalables, difíciles de mantener | Servicios en la nube |
@@ -129,7 +129,7 @@ stateDiagram-v2
 ```
 
 | Estado | Significado |
-|---|---|
+| --- | --- |
 | **Nuevo** | Se está creando: se carga el programa y se prepara |
 | **Listo** | Podría ejecutarse, pero espera su turno de CPU |
 | **En ejecución** | Está usando el procesador ahora mismo |
@@ -147,7 +147,7 @@ stateDiagram-v2
 **Planificación:**
 
 | Planificador | Qué decide | Cómo es |
-|---|---|---|
+| --- | --- | --- |
 | **A largo plazo** | Qué procesos nuevos entran en la cola de listos (regula cuántos hay en memoria) | Se ejecuta poco |
 | **A corto plazo** | Cuál de los listos pasa a ejecutarse | Se ejecuta muchísimo: tiene que ser **muy rápido** y con algoritmos sencillos |
 
@@ -216,7 +216,7 @@ Process p = pb.start();                                                   // aho
 - Si el ejecutable **no existe**, `start()` lanza **`IOException`**: el proceso **nunca llega a existir** (no tiene código de salida). Ejercicio 6 de comunicación: `[NO EXISTE] comandoInventado`.
 
 | Método de `ProcessBuilder` | Para qué |
-|---|---|
+| --- | --- |
 | `command(String...)` / `command()` | Cambiar / consultar el comando |
 | `directory(File)` | **Carpeta de trabajo** del hijo (ejercicio 6) |
 | `redirectInput/Output/Error(...)` | Conectar sus canales a ficheros (punto 9) |
@@ -236,7 +236,7 @@ Process p = pb.start();                                                   // aho
 ### 6.2 `Process`: el proceso lanzado
 
 | Método | Qué hace |
-|---|---|
+| --- | --- |
 | `pid()` | Su PID |
 | `waitFor()` | **Bloquea** al padre hasta que el hijo termine; devuelve el **código de salida** |
 | `waitFor(long, TimeUnit)` | Espera **como máximo** ese tiempo; `true` si terminó |
@@ -286,7 +286,7 @@ Hace lo mismo que `new ProcessBuilder(...).start()`, pero sin las opciones de co
 Cuando un proceso termina, deja un número para su padre: el **código de salida** (*exit code*). Por convenio, **0 = todo bien** y **cualquier otro valor = algo falló**. Cada programa decide qué significa cada número:
 
 | Programa | Códigos |
-|---|---|
+| --- | --- |
 | `grep` | 0 encontrado · 1 no encontrado · 2 error (p. ej., el fichero no existe) |
 | `mkdir pruebas` (2.ª vez) | 1 («File exists» en Linux / «Ya existe» en Windows) |
 | `ping` | 0 responde · ≠0 no responde |
@@ -300,7 +300,7 @@ int codigo = p.exitValue();        // solo si YA terminó; si no, excepción
 **Linux frente a Windows (ejercicio 8, comprobado):**
 
 | `System.exit(...)` en el hijo | Padre en **Linux** | Padre en **Windows** |
-|---|---|---|
+| --- | --- | --- |
 | `0`, `5`, `42` | 0, 5, 42 | 0, 5, 42 |
 | `300` | **44** | 300 |
 | `-1` | **255** | -1 |
@@ -322,7 +322,7 @@ System.out.println(p.exitValue());
 ### 7.3 `destroy()` frente a `destroyForcibly()`
 
 | | Linux | Windows |
-|---|---|---|
+| --- | --- | --- |
 | `destroy()` | Envía **SIGTERM** (señal 15): «por favor, termina». El proceso **puede capturarla o ignorarla** (`trap '' TERM`) | `TerminateProcess`: termina **sí o sí** |
 | `destroyForcibly()` | Envía **SIGKILL** (señal 9): el kernel lo mata. **No se puede ignorar** | Lo mismo que `destroy()` |
 | Código de salida tras matarlo | **128 + señal** → 143 (SIGTERM), 137 (SIGKILL) | **1** |
@@ -338,7 +338,7 @@ Por eso en el ejercicio 10 (*el proceso rebelde*) en Linux `destroy()` **no** co
 Todo proceso tiene tres canales estándar:
 
 | Canal | Número | En Java (hijo) | Desde el padre se usa... |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Entrada estándar** (stdin) | 0 | `System.in` / `Scanner` | `p.getOutputStream()` → **escribir** en él |
 | **Salida estándar** (stdout) | 1 | `System.out` | `p.getInputStream()` → **leer** de él |
 | **Salida de error** (stderr) | 2 | `System.err` | `p.getErrorStream()` → **leer** de él |
@@ -402,7 +402,7 @@ pw.close();      // o flush(), según el caso
 ```
 
 | | `flush()` | `close()` |
-|---|---|---|
+| --- | --- | --- |
 | Qué hace | Envía **ya** lo que hay en el búfer | Envía y **cierra** el canal |
 | El hijo ve... | Los datos; puede esperar más | Los datos y luego **fin de entrada** (`readLine()` → null, `hasNextLine()` → false) |
 | Cuándo | **Conversación**: mando, leo respuesta, mando otra... (ejercicios 9, 10, 15) | **Envío único**: el hijo procesa hasta el final (`bc`, `tr`: ejercicios 7 y 8) |
@@ -433,7 +433,7 @@ pb.inheritIO();                                           // los TRES canales he
 ```
 
 | `ProcessBuilder.Redirect` | Significado |
-|---|---|
+| --- | --- |
 | `PIPE` | **Por defecto**: tubería entre padre e hijo (lo que lees con `getInputStream()`) |
 | `INHERIT` | Usar el mismo canal que el padre (la consola) |
 | `to(File)` | A un fichero, **sobrescribiendo** |
@@ -469,6 +469,7 @@ Los métodos de comunicación **también sincronizan**:
 - `waitFor()` bloquea al padre hasta que el hijo **termina**.
 
 > ### ⚠️ Regla de oro: primero LEER la salida, después `waitFor()`
+>
 > Las tuberías tienen un **búfer limitado** (unos 64 KB en Linux). Si el hijo escribe mucho y el padre está parado en `waitFor()` sin leer, el búfer se llena, **el hijo se bloquea** esperando a que alguien lea... y el padre está esperando a que el hijo termine. **Ninguno avanza: interbloqueo.** Por eso se lee primero hasta `null` y **luego** se espera.
 
 Lo mismo con stderr: si el hijo escribe muchos errores y nadie los lee, también se puede bloquear. Por eso en el ejercicio 6 se usa `redirectErrorStream(true)` y **se consume toda la salida** aunque solo interese la primera línea.
@@ -507,7 +508,7 @@ new ProcessBuilder("java", "-cp", "bin", "PSP.Hijo", "5").start();
 ## 12. Linux frente a Windows
 
 | Quiero... | Linux (examen) | Windows (casa) |
-|---|---|---|
+| --- | --- | --- |
 | Calculadora | `gnome-calculator` / `kcalc` | `calc.exe` |
 | Editor de texto | `gedit` / `gnome-text-editor` / `kate` | `notepad.exe` |
 | Esperar n segundos | `sleep n` | `powershell -NoProfile -Command "Start-Sleep n"` |
@@ -520,7 +521,7 @@ new ProcessBuilder("java", "-cp", "bin", "PSP.Hijo", "5").start();
 | Buscar texto con nº de línea | `grep -n palabra fichero` | `findstr /n palabra fichero` (ruta con `\`) |
 | Calculadora de texto | `bc -l` | PowerShell leyendo de su entrada (otra sintaxis) |
 | `tr`, `sort -t -k`, `wc`, `uniq`, `head` | Del sistema | Los de Git: `C:/Program Files/Git/usr/bin/` |
-| Shell para tuberías | `sh -c "a | b"` | `cmd /c "a | b"` |
+| Shell para tuberías | `sh -c "a \| b"` | `cmd /c "a \| b"` |
 | Ignorar SIGTERM | `sh -c "trap '' TERM; sleep 30"` | No hay señales |
 | Ver procesos | `ps -ef`, `pstree -p` | `tasklist`, Process Explorer |
 | Matar | `kill` / `kill -9` | `taskkill` / `taskkill /F` |
@@ -583,10 +584,10 @@ Suma total: 636
 ## 14. Errores típicos
 
 | Síntoma | Causa | Arreglo |
-|---|---|---|
+| --- | --- | --- |
 | `IOException: Cannot run program "ping -c 1 google.com"` | Todo el comando en un solo `String` | Un `String` por argumento: `("ping", "-c", "1", "google.com")` |
 | `IOException: Cannot run program "dir"` (Windows) | `dir`, `echo`, `mkdir`, `type` son internos de `cmd` | `("cmd", "/c", "dir")` |
-| `ls | wc -l` no funciona | `ProcessBuilder` no usa shell: `|` no significa nada | `("sh", "-c", "ls | wc -l")` o `startPipeline` |
+| `ls \| wc -l` no funciona | `ProcessBuilder` no usa shell: `\|` no significa nada | `("sh", "-c", "ls \| wc -l")` o `startPipeline` |
 | El programa se queda colgado | `waitFor()` antes de leer, o falta `close()` al enviar a `bc`/`tr` | Leer hasta `null` y luego `waitFor()`; `close()` en envíos únicos |
 | El hijo no recibe la frase | Falta `flush()` | `pw.println(...); pw.flush();` |
 | `IllegalThreadStateException` | `exitValue()` con el proceso vivo | `waitFor()` antes, o comprobar `isAlive()` |
