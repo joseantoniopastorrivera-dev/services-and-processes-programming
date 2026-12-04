@@ -35,6 +35,7 @@
 | Path | Contents |
 | --- | --- |
 | `apuntes/` | Theory, documentation and examples on multithreading and synchronisation; `resumen-rapido-ut2.md` adds exam templates, a 20-question mock test and a bank of 45 questions |
+| `examen/` | The real UT2 exam (23/11/2026): booklet PDF, test transcribed with reasoned answers (`examen-ut2.md`), the student project as handed out (`ut2-examen-alumno/`) and its solution (`solucion/`) |
 | `simulacro-examen/` | Practical mock exam in the UT1 format: brief with solutions (`enunciado-simulacro-ut2.md`), student project with `// TODO` markers (`ut2-simulacro-alumno/`) and its solution (`solucion/`) |
 | `entrega/` | UT2 submission: an IntelliJ version, a VS Code version with a menu to pick the exercise, and the answers PDF |
 | `ejercicios/` | Exercise list (`ejercicios-ut2.docx`), the unsolved IntelliJ project `bloque1-4` and `soluciones-ejercicios-ut2.md` |
