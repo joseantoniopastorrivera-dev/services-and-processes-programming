@@ -3,7 +3,7 @@
 Tres proyectos de IntelliJ (paquete `PSP`), uno por cada bloque de ejercicios:
 
 | Carpeta | Qué contiene |
-|---|---|
+| --- | --- |
 | `processbuilder/` | Los 12 ejercicios de *ProcessBuilder y Process* (`Ejercicio1` … `Ejercicio11`, `Padre`/`Hijo`, `GestorProcesos`) |
 | `comunicacion/` | Los 15 ejercicios de *Comunicación entre procesos* (`Ejercicio01` … `Ejercicio15` y los hijos), con `datos/` |
 | `tareas/` | Las Tareas 1, 2 y 4 del PDF de teoría (`Tarea1`, `Tarea2ProcessCom`, `RunAndWait`, `ModRunAndWait`, `Sumador`) |

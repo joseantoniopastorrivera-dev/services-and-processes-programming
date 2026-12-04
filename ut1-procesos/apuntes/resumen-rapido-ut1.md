@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD036 -->
 # UT1 · Procesos — Resumen rápido para el examen
 
 > **Cómo usarlo:** léelo de principio a fin en unos 40 minutos. Cada apartado tiene la idea, un ejemplo corto y la **⚠️ trampa** que suele caer en el examen.
@@ -9,7 +10,7 @@
 ## 1. Programa, proceso y ejecutable
 
 | Concepto | Qué es | Ejemplo |
-|---|---|---|
+| --- | --- | --- |
 | **Programa** | Instrucciones + datos **en disco**. Es **estático** | `gnome-calculator`, `Hijo.class` |
 | **Proceso** | Un programa **en ejecución**. Es **dinámico**: nace, cambia de estado y muere | La calculadora abierta, con PID 4321 |
 | **Ejecutable** | Fichero con lo necesario para que el SO cree el proceso | `.exe` (Windows), ELF (Linux) |
@@ -31,12 +32,13 @@
 - **Distribuida:** procesos en **varios ordenadores** conectados por red.
 
 | Multiprocesador | Memoria |
-|---|---|
+| --- | --- |
 | **Fuertemente acoplado** | **Compartida** (simétrico: todos iguales · asimétrico: maestro-esclavo) |
 | **Débilmente acoplado** | Cada procesador tiene **la suya** (clúster) |
 | **Distribuido** | Equipos independientes y heterogéneos en red |
 
 **Ejemplo:** tres hijos que tardan 3, 5 y 1 segundos.
+
 - **En secuencia:** tarda unos **9 s**, la **suma**.
 - **En paralelo:** tarda unos **5 s**, lo que tarde **el más lento**.
 
@@ -65,7 +67,7 @@ El **kernel** es el núcleo del SO: pequeño, optimizado y con acceso total al h
 ```
 
 | Estado | Significado |
-|---|---|
+| --- | --- |
 | Nuevo | Se está creando |
 | Listo | Podría ejecutarse, **espera su turno** de CPU |
 | En ejecución | Usando la CPU **ahora** |
@@ -100,6 +102,7 @@ El **kernel** es el núcleo del SO: pequeño, optimizado y con acceso total al h
 > ⚠️ Un padre con 2 hijos, y uno de ellos con 1 nieto: `children()` = **2** y `descendants()` = **3** (en Linux).
 
 **Comandos de Linux:**
+
 - `ps -ef`: lista los procesos.
 - `pstree -p`: muestra el árbol.
 - `kill PID`: envía SIGTERM.
@@ -122,7 +125,7 @@ System.out.println("PID: " + p.pid());
 ```
 
 | `ProcessBuilder` | | `Process` | |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `command(...)` | cambiar o ver el comando | `pid()` | su PID |
 | `directory(File)` | carpeta de trabajo | `waitFor()` | **espera** y devuelve el código de salida |
 | `redirectInput/Output/Error` | conectar a ficheros | `waitFor(3, TimeUnit.SECONDS)` | espera como máximo 3 s → `true` si terminó |
@@ -133,6 +136,7 @@ System.out.println("PID: " + p.pid());
 | `startPipeline(lista)` | tubería de procesos | `info()` | comando, inicio, usuario… (todo `Optional`) |
 
 **Sin shell:** `ProcessBuilder` lanza el programa **directamente**. Por eso no funcionan `|`, `>`, `&&`, `*`, `~` ni `$HOME`.
+
 - Si los necesitas, lanza tú la shell: `new ProcessBuilder("sh", "-c", "ls | wc -l")`.
 - Las comillas de la terminal sobran: `date "+%H"` en la terminal se escribe `("date", "+%H")` en Java.
 
@@ -149,14 +153,14 @@ System.out.println("PID: " + p.pid());
 - **En Linux el código es 1 byte (0-255)**: el padre recibe `n mod 256`.
 
 | `System.exit(...)` en el hijo | El padre recibe en **Linux** |
-|---|---|
+| --- | --- |
 | `0`, `5`, `42` | 0, 5, 42 |
 | `256` | **0** |
 | `300` | **44** (300 − 256) |
 | `-1` | **255** |
 
 | | Qué hace en Linux | ¿Se puede ignorar? | Código de salida |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `destroy()` | envía **SIGTERM** (15): «por favor, termina» | **Sí** (`trap '' TERM`) | **143** (128 + 15) |
 | `destroyForcibly()` | envía **SIGKILL** (9): el kernel lo mata | **No** | **137** (128 + 9) |
 
@@ -177,7 +181,7 @@ System.out.println(p.waitFor());          // 143  (destroy() NO espera: por eso 
 ## 8. Los tres canales: stdin, stdout y stderr
 
 | Canal | Nº | En el hijo | Desde el padre |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Entrada (stdin) | 0 | `System.in` / `Scanner` | `p.getOutputStream()` → **escribe** |
 | Salida (stdout) | 1 | `System.out` | `p.getInputStream()` → **lee** |
 | Error (stderr) | 2 | `System.err` | `p.getErrorStream()` → **lee** |
@@ -195,6 +199,7 @@ while ((linea = br.readLine()) != null)   // null = el hijo ha cerrado su salida
 ```
 
 Cada pieza tiene su papel:
+
 - `InputStream` lee **bytes** (`read()` devuelve de 0 a 255, o −1 al final).
 - `InputStreamReader` convierte los bytes en **caracteres**.
 - `BufferedReader` añade `readLine()`.
@@ -230,6 +235,7 @@ pb.inheritIO();                                                            //  l
 ```
 
 Valores de `ProcessBuilder.Redirect`:
+
 - **`PIPE`** (por defecto): tubería entre padre e hijo.
 - **`INHERIT`**: el mismo canal que el padre.
 - **`to(f)`**: a un fichero, sobrescribiendo.
@@ -255,11 +261,14 @@ Process ultimo = procs.get(procs.size() - 1);    // el padre lee SOLO del últim
 ## 10. Sincronización y regla de oro
 
 La comunicación por tubería es **unidireccional y bloqueante**:
+
 - `readLine()` bloquea al padre hasta que llega una línea (o `null`).
 - `waitFor()` bloquea al padre hasta que el hijo **termina**.
 
 > ### ⚠️ REGLA DE ORO: primero LEER toda la salida, DESPUÉS `waitFor()`
+>
 > La tubería tiene un **búfer limitado** (unos 64 KB en Linux). Si el padre está parado en `waitFor()` sin leer:
+>
 > 1. El hijo llena el búfer y **se bloquea** esperando a que alguien lea.
 > 2. El padre espera a que el hijo **termine**.
 >
@@ -267,6 +276,7 @@ La comunicación por tubería es **unidireccional y bloqueante**:
 > Lo mismo ocurre con **stderr**. Para evitarlo: léelo también, o usa `redirectErrorStream(true)`, o redirígelo a un fichero.
 
 **Diseño de un programa multiproceso:**
+
 1. Descomposición funcional.
 2. Partición en procesos (cuanto más **independientes**, mejor, porque sincronizar cuesta).
 3. Implementación.
@@ -313,6 +323,7 @@ java -cp bin PSP.Padre
 **Antes de leer cada respuesta, tápala y predice la salida.**
 
 **A)** Orden padre-hijo:
+
 ```java
 ProcessBuilder pb = new ProcessBuilder("echo", "Hijo");
 pb.inheritIO();
@@ -321,25 +332,31 @@ System.out.println("Padre");
 p.waitFor();
 System.out.println("Fin");
 ```
+
 → `Padre` y `Hijo` en **orden no garantizado** (lo normal es que salga `Padre` antes, porque arrancar un proceso tarda). `Fin` sale **siempre el último**, gracias a `waitFor()`.
 
 **B)** `exitValue()` con el hijo vivo:
+
 ```java
 Process p = new ProcessBuilder("sleep", "5").start();
 System.out.println(p.exitValue());
 ```
+
 → **`IllegalThreadStateException`**: el hijo aún no ha terminado.
 
 **C)** El hijo hace `System.exit(300)` y el padre imprime `p.waitFor()` en Linux.
 → **44**.
 
 **D)** Sin shell:
+
 ```java
 new ProcessBuilder("echo", "hola", ">", "f.txt").inheritIO().start().waitFor();
 ```
+
 → Imprime **`hola > f.txt`** en la consola y **no crea ningún fichero**: `>` es un argumento más para `echo`.
 
 **E)** Redirección y lectura:
+
 ```java
 ProcessBuilder pb = new ProcessBuilder("ls");
 pb.redirectOutput(new File("lista.txt"));
@@ -348,26 +365,32 @@ BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream())
 System.out.println("Leído: " + br.readLine());
 System.out.println("Código: " + p.waitFor());
 ```
+
 → `Leído: null` y `Código: 0`. El listado está en `lista.txt`, no en la tubería.
 
 **F)** Matar al hijo:
+
 ```java
 Process p = new ProcessBuilder("sleep", "30").start();
 p.destroy();
 System.out.println(p.waitFor());
 ```
+
 → **143** en Linux. Con `destroyForcibly()` sería **137**.
 
 **G)** `grep -q xyz /etc/hostname` (no encuentra nada) → el padre recibe **1**. Si el fichero no existe → **2**.
 
 **H)** Comando inexistente:
+
 ```java
 try { new ProcessBuilder("comandoInventado").start(); System.out.println("Lanzado"); }
 catch (IOException e) { System.out.println("No existe"); }
 ```
+
 → **`No existe`**. `Lanzado` no llega a imprimirse.
 
 **I)** Contar hijos (el padre lanza 2 hijos; el primero lanza a su vez un nieto):
+
 ```java
 System.out.println(ProcessHandle.current().children().count());     // 2
 System.out.println(ProcessHandle.current().descendants().count());  // 3
@@ -389,7 +412,7 @@ En el examen había que explicar líneas sueltas de un fragmento. Para cada lín
 ```
 
 | Línea | Qué hay que decir |
-|---|---|
+| --- | --- |
 | 1 | Prepara el comando, **no lo lanza**. Un String por argumento: sin shell, `"sort -n"` junto daría `IOException` |
 | 2 | La entrada del hijo viene del fichero (`< datos/notas.txt`). Va **antes** de `start()`; después ya no tiene efecto. La ruta es relativa a la carpeta desde la que se ejecuta el padre |
 | 3 | Mezcla stderr con stdout: los errores llegan por el mismo canal y no queda una tubería sin leer que pueda llenarse |
@@ -417,7 +440,7 @@ System.out.println("D: " + p.isAlive());
 ```
 
 | Print | Sale | Por qué |
-|---|---|---|
+| --- | --- | --- |
 | A | `false` | `waitFor` **con tiempo** espera como mucho 1 s y devuelve un `boolean`: ¿ha terminado? El hijo dura 3 s, así que **no**. El padre no se queda esperando: **sigue** |
 | B | `true` | Ha pasado 1 s de los 3: el hijo sigue vivo |
 | C | `143` | `destroy()` pide al hijo que termine, pero **no espera**. El `waitFor()` **sin parámetros** sí bloquea hasta que muere y devuelve su **código de salida**, que es **distinto de 0** porque no terminó por sí mismo: 128 + 15 (SIGTERM) en Linux. En Windows sale 1 |
@@ -473,6 +496,7 @@ System.out.println(lineas + " líneas, código " + codigo);
 Tienes que poder escribirlas **de memoria**. Todas van con `throws IOException, InterruptedException` en el `main`.
 
 **P1 · Lanzar un comando, mostrar su salida y su código de salida**
+
 ```java
 ProcessBuilder pb = new ProcessBuilder("ls", "-l");
 pb.redirectErrorStream(true);                        // errores mezclados con la salida
@@ -485,6 +509,7 @@ System.out.println("Código de salida: " + p.waitFor());   // DESPUÉS de leer
 ```
 
 **P2 · Envío único al hijo (por ejemplo, `bc`)**
+
 ```java
 Process p = new ProcessBuilder("bc", "-l").start();
 try (PrintWriter pw = new PrintWriter(p.getOutputStream())) {
@@ -496,6 +521,7 @@ p.waitFor();
 ```
 
 **P3 · Conversación con un hijo Java (`flush` en cada mensaje)**
+
 ```java
 // HIJO (PSP/HijoCuadrado.java): lee números y responde con su cuadrado
 Scanner sc = new Scanner(System.in);
@@ -520,6 +546,7 @@ System.out.println("Código: " + p.waitFor());
 ```
 
 **P4 · Redirecciones a ficheros**
+
 ```java
 ProcessBuilder pb = new ProcessBuilder("sort", "-t", ",", "-k2", "-n");
 pb.redirectInput(new File("datos/notas.csv"));
@@ -529,6 +556,7 @@ System.out.println("Código: " + pb.start().waitFor());
 ```
 
 **P5 · Varios hijos en paralelo y esperar a todos**
+
 ```java
 List<Process> hijos = new ArrayList<>();
 for (String n : new String[]{"3", "5", "1"}) {
@@ -538,9 +566,11 @@ for (Process h : hijos) {
     System.out.println("PID " + h.pid() + " terminó con " + h.waitFor());   // y luego espero
 }
 ```
+
 > ⚠️ Si haces `start()` + `waitFor()` dentro del mismo bucle, los hijos van **en secuencia**, no en paralelo.
 
 **P6 · Leer la salida de varios hijos Java que calculan algo (estilo SumManager/SumWorker)**
+
 ```java
 // HIJO: suma sus argumentos y escribe el resultado en stdout
 int suma = 0;
@@ -557,6 +587,7 @@ System.out.println("El hijo devolvió " + resultado + " (código " + p.waitFor()
 **P7 · Lanzar con límite de tiempo, salida a un fichero y tres finales (el C1 del examen)**
 
 Salida **exacta** que pedía el enunciado: `Tarea lanzada con PID …` · `La tarea no ha terminado en N s: se destruye` · `Tarea correcta` / `La tarea ha fallado (código N)` · cada línea del log precedida de `[TAREA]`.
+
 ```java
 ProcessBuilder pb = new ProcessBuilder("java", "-cp", "bin", "PSP.c1.Tarea", args[0], args[1]);
 File log = new File("tarea.log");
@@ -579,6 +610,7 @@ try (BufferedReader br = new BufferedReader(new FileReader(log))) {   // se lee 
     while ((l = br.readLine()) != null) System.out.println("[TAREA] " + l);
 }
 ```
+
 > ⚠️ `int c = p.waitFor(3, TimeUnit.SECONDS);` **no compila**: con tiempo devuelve `boolean`.
 > ⚠️ Con la salida redirigida, `p.getInputStream()` no trae nada. Hay que abrir el fichero con `FileReader`.
 > ⚠️ **Copia los mensajes del enunciado literalmente**: «cumplimiento de los requisitos funcionales» se corrige comparando la salida.
@@ -586,6 +618,7 @@ try (BufferedReader br = new BufferedReader(new FileReader(log))) {   // se lee 
 **P8 · Hijo que valida lo que lee y padre con redirecciones (el C2 del examen)**
 
 El hijo escribe **exactamente cuatro líneas** (`CANTIDAD`, `MEDIA` con 2 decimales, `MAXIMA`, `MINIMA`) y, sin notas válidas, termina con **código 2**. El padre muestra el **PID** de cada hijo y calcula la media global con `CANTIDAD × MEDIA`.
+
 ```java
 // HIJO (PSP/c2/HijoEstadistica.java): lee notas por stdin; datos → stdout, avisos → stderr
 BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -643,6 +676,7 @@ for (int i = 0; i < hijos.length; i++) {
 }
 System.out.printf("Media global: %.2f%n", sumaTotal / total);
 ```
+
 > ⚠️ **Media global = suma de todas las notas ÷ número de notas** = Σ(CANTIDAD × MEDIA) ÷ Σ CANTIDAD. La media de las medias está mal si los grupos tienen distinto tamaño.
 > ⚠️ `String.format("%.2f", 7.25)` escribe **`7,25`** en un sistema en español y el `Double.parseDouble` del padre falla. Usa `String.format(Locale.ROOT, …)` (o `Locale.US`).
 > ⚠️ Con `redirectError(new File("errores.log"))` cada hijo **borra** lo que escribió el anterior. Para compartir el fichero, `Redirect.appendTo`. Y **no** borres el fichero al empezar: el enunciado dice «sin borrar lo que hubiera».
@@ -654,6 +688,7 @@ System.out.printf("Media global: %.2f%n", sumaTotal / total);
 > En P3 y P6, si `-cp bin` no encuentra la clase en IntelliJ, cámbialo por la **forma segura** del apartado 11 (`java.home` + `java.class.path`).
 
 **Verificación:** todo este código se ha compilado y ejecutado con el JDK 25 y los comandos GNU de Git Bash (`ls`, `sort`, `grep`, `sleep`, `wc`, `echo`). Las salidas coinciden con las del resumen, salvo dos cosas que son propias de Windows:
+
 - `destroy()` devuelve **1** (en Linux, **143**).
 - El `sort` de Windows no entiende `-t , -k2` (en Linux sí).
 
@@ -664,7 +699,7 @@ System.out.printf("Media global: %.2f%n", sumaTotal / total);
 ## 14. Errores típicos
 
 | Síntoma | Causa → arreglo |
-|---|---|
+| --- | --- |
 | `Cannot run program "ls -l"` | Todo el comando en un String → un String por argumento |
 | `ls \| wc -l` no hace nada útil | No hay shell → `("sh", "-c", "ls \| wc -l")` o `startPipeline` |
 | El programa se cuelga | `waitFor()` antes de leer, o falta `close()` con bc/sort → leer primero; cerrar |
@@ -693,7 +728,7 @@ System.out.printf("Media global: %.2f%n", sumaTotal / total);
 Cayó dos veces: **seis preguntas del test** (apartado 18, de la 10 a la 15) y la reflexión escrita del C2.4 («¿qué cambiaría con hilos en lugar de procesos?»). Programar con hilos es de la UT2, pero **compararlos con los procesos entra en la UT1**. Hay que saber:
 
 | | Procesos | Hilos |
-|---|---|---|
+| --- | --- | --- |
 | **Memoria** | Cada uno **la suya**; no comparten nada | **Comparten** la del proceso (cada hilo solo tiene su pila) |
 | **Comunicación** | Tuberías, ficheros, sockets, código de salida | Variables y objetos comunes, directamente |
 | **Riesgo** | Interbloqueo por tuberías llenas | **Condiciones de carrera** → hay que sincronizar (`synchronized`) |
@@ -711,13 +746,14 @@ Cayó dos veces: **seis preguntas del test** (apartado 18, de la 10 a la 15) y l
 Lunes **09/11/2026**. No pude asistir; el enunciado está transcrito de las fotos del examen de un compañero y de la solución oficial del test: [`../examen/examen-ut1.md`](../examen/examen-ut1.md).
 
 | Parte | Puntos | Contenido | Dónde repasarlo |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **A · Test** | 2,5 | 20 preguntas · +1 acierto, **−1/3 error**, 0 en blanco | Apartado 18 |
 | **B · Análisis de código** | 2 | B1 predecir la salida (0,5) · B2 `sort` sin `close()` (0,75) · B3 `waitFor()` antes de leer (0,75) | Apartado 12 |
 | **C1 · Ejecutor de tareas** | 2 | Lanzar `Tarea`, salida a `tarea.log`, espera con límite, destruir, código, log con `[TAREA]` | Plantilla **P7** |
 | **C2 · Analizador de notas en paralelo** | 3,5 | C2.1 hijo (0,75) · C2.2 padre (2) · **C2.3 documentación** (0,25) · **C2.4 reflexión** hilos o procesos (0,5) | Plantilla **P8** y apartado 16 |
 
 **Lo que restaba puntos y hay que vigilar:**
+
 - **Salida exacta:** mensajes y formato de líneas copiados del enunciado (`CANTIDAD`, `MEDIA` con 2 decimales…), y los **códigos de salida** que pide (2 si no hay notas).
 - **Criterios:** compila y se ejecuta · requisitos · código **claro y comentado** · mensajes claros y **manejo de errores** (argumentos que faltan o no son números, datos no válidos).
 - **C2.3:** comentar clases y métodos: qué hacen, qué reciben y qué devuelven (Javadoc con `@param`, `@return` y `@throws`).
@@ -734,7 +770,7 @@ Lunes **09/11/2026**. No pude asistir; el enunciado está transcrito de las foto
 Las **20 preguntas completas**, con sus opciones, están en [`../examen/examen-ut1.md`](../examen/examen-ut1.md#parte-a--tipo-test-25-puntos). Hazlas allí con la hoja de respuestas y corrige con esta plantilla (**oficial**, de la solución publicada por el profesor):
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a | c | d | b | b | a | d | c | a | b | d | d | c | a | b | c | a | d | b | c |
 
 **Nota del test** = (aciertos − errores / 3) / 20 × 2,5. Contestar al azar entre 4 opciones da 0 de media: **deja en blanco si no puedes descartar ninguna**; si descartas una, contesta.
@@ -742,13 +778,14 @@ Las **20 preguntas completas**, con sus opciones, están en [`../examen/examen-u
 **Qué preguntaba cada bloque** (y a qué apartado ir si fallas):
 
 | Preguntas | Tema | Apartados |
-|---|---|---|
+| --- | --- | --- |
 | 1-5 | Concurrente, paralela (varios núcleos, un equipo), distribuida (varios equipos en red), ámbitos | 2 |
 | 6-7 | Programa frente a proceso, quién ejecuta un `.class` (la JVM) | 1, 6 |
 | 8-14 | Estados (bloqueado por E/S, listo al agotar el cuanto), cambio de contexto y su coste, apropiativa, quién crea procesos, cola de preparados | 3, 4, 5 |
 | 15-20 | Hilos frente a procesos: qué comparten, PID, coste, variable compartida, pestañas del navegador, cómo se pasan datos | 16 |
 
 **Las trampas que más fallaron** (en el examen corregido que tengo, 3 errores fueron estas):
+
 - **8 · `nextLine()` esperando al usuario → bloqueado**, no «en ejecución» ni «listo»: espera una E/S y aunque tuviera la CPU no podría avanzar.
 - **9 · se le acaba el cuanto → listo**, no «bloqueado»: no espera nada salvo la CPU.
 - **16 · 3 hilos → 1 PID**: el PID es del proceso, no de cada hilo.

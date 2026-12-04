@@ -15,7 +15,7 @@
 ## Normas y puntuación
 
 | Parte | Puntos | Qué es |
-|---|---|---|
+| --- | --- | --- |
 | **A** · Tipo test | 4,5 | 20 preguntas · acierto +1, error −1/3, en blanco 0. Nota = (aciertos − errores / 3) / 20 × 4,5 |
 | **Práctica** | 5,5 | C1 (2) · C2 (1,5) · C3 (2), en el PC con IntelliJ |
 | **Total** | **10** | |
@@ -23,6 +23,7 @@
 > El reparto real del examen de la UT2 no lo sabemos. En la UT1 la teoría fue test (2,5) + análisis de código (2); como en la UT2 no habrá análisis de código, aquí el test vale esos 4,5 puntos.
 
 **Instrucciones de la parte práctica** (como en el examen real):
+
 - **Proyecto de partida:** `UT2_Simulacro_Alumno` (carpeta `ut2-simulacro-alumno/`). Incluye la clase `Corredor` (ya hecha, **no se modifica**), el fichero `datos/texto.txt` y las clases que hay que completar, en los paquetes `PSP.c1`, `PSP.c2` y `PSP.c3`. El proyecto compila en la carpeta `bin`.
 - **Criterios de evaluación:** correcta compilación y ejecución · cumplimiento de los requisitos funcionales · código claro y comentado · legibilidad, mensajes claros y manejo de errores.
 - **Entrega:** todos los `.java` en la carpeta del proyecto, comprimido en `Apellidos_Nombre.zip`, **sin la carpeta `bin`**. Nombre y apellidos en la cabecera de cada clase.
@@ -43,7 +44,7 @@ Usa el **simulacro de 20 preguntas** del resumen: [`../apuntes/resumen-rapido-ut
 Un proceso de despliegue tiene siete tareas. Cada tarea es un **hilo** y **ninguna puede empezar antes de que terminen las tareas de las que depende**:
 
 | Tarea | Duración | Depende de |
-|---|---|---|
+| --- | --- | --- |
 | T1 · Descargar el código | 1000 ms | — |
 | T2 · Compilar el backend | 2000 ms | T1 |
 | T3 · Compilar el frontend | 1500 ms | T1 |
@@ -53,12 +54,14 @@ Un proceso de despliegue tiene siete tareas. Cada tarea es un **hilo** y **ningu
 | T7 · Desplegar en el servidor | 500 ms | T6 |
 
 **C1.1 · `Tarea` (0,75 puntos).** Clase que **extiende `Thread`**, con el constructor `Tarea(String nombre, int ms, Thread... dependencias)`. En `run()`:
+
 - Espera con `join()` a **todas** sus dependencias.
 - Muestra `Empieza <nombre> (<ms> ms)`, trabaja con `sleep()` el tiempo indicado y muestra `Termina <nombre> (<ms> ms)`, donde `<ms>` son los milisegundos transcurridos desde el inicio del despliegue.
 - Si el hilo es interrumpido, muestra `<nombre> interrumpida: no se completa` y termina.
 - Método `getMs()`, que devuelve la duración de la tarea.
 
 **C1.2 · `Despliegue` (0,75 puntos).** Programa principal:
+
 1. Recibe un argumento opcional: `normal` (por defecto) o `inverso`. Con cualquier otro valor, o con más de un argumento, muestra por la **salida de error** `Uso: Despliegue [normal|inverso]` y termina con **código 1**.
 2. Crea las siete tareas con sus dependencias y muestra `Despliegue en orden <orden>`.
 3. Las arranca: de T1 a T7, o de T7 a T1 si el orden es `inverso`.
@@ -94,10 +97,12 @@ Pruébalo con las configuraciones `C1 · Despliegue (orden normal)` y `C1 · Des
 La clase `Corredor` **ya está hecha y no hay que modificarla**. Es un `Runnable` que da 10 pasos (entre 100 y 400 ms cada uno), mostrando `Corredor N avanza al paso P`, y al terminar llama a `meta.cruzar(nombre)`. Si le interrumpen, muestra `Corredor N se retira: tiempo agotado` y termina.
 
 **C2.1 · `Meta` (0,5 puntos).** Objeto **compartido** por todos los corredores:
+
 - `int cruzar(String nombre)`: registra la llegada, muestra `<nombre> cruza la meta en posición <p>` y devuelve la posición (1 = primero). Dos corredores **nunca** pueden recibir la misma posición.
 - `List<String> getClasificacion()`: devuelve los nombres en orden de llegada.
 
 **C2.2 · `Carrera` (0,75 puntos).** Recibe dos argumentos: el número de corredores (entre 3 y 5) y el tiempo máximo de la carrera en segundos (mayor que 0).
+
 1. Si los argumentos no son correctos (no son dos, no son números o están fuera de rango), muestra un mensaje claro por la **salida de error** y termina con **código 1**.
 2. Muestra `Salida de <n> corredores (tiempo máximo: <t> s)` y lanza un hilo por corredor (`Corredor 1`, `Corredor 2`…), todos con la **misma** meta.
 3. Espera a los corredores **como máximo el tiempo indicado en total** (no ese tiempo para cada uno).
@@ -126,12 +131,14 @@ Pruébalo con `C2 · Carrera 4 5`, `C2 · Carrera 4 2` y `C2 · Carrera 7 3` (es
 Cinco hilos cuentan las vocales de un fichero de texto: **cada hilo se encarga de una vocal**, pero **todos actualizan el mismo recuento**. Se pasa el texto a minúsculas y solo cuentan `a`, `e`, `i`, `o` y `u` (las vocales con tilde no cuentan).
 
 **C3.1 · `Recuento` (0,5 puntos).** Objeto **compartido** con el total de vocales y el número de cada una:
+
 - `void sumar(char vocal)`: suma una aparición de esa vocal.
 - `int getCantidad(char vocal)` y `int getTotal()`.
 
 **C3.2 · `ContadorVocal` (0,5 puntos).** `Runnable` que recibe el texto, su vocal y el recuento, recorre el texto y **llama a `sumar` cada vez que encuentra su vocal**.
 
 **C3.3 · `ContarVocales` (0,5 puntos).** Recibe por argumento la ruta del fichero.
+
 1. Sin argumento: `Uso: ContarVocales <fichero>` por la salida de error y código 1. Si el fichero no se puede leer: `No se puede leer el fichero: <ruta>` por la salida de error y código 1.
 2. Lanza los cinco hilos, espera a todos y muestra, exactamente:
 
@@ -227,6 +234,7 @@ for (Thread h : hilos) h.join();                         // espera a que se reti
 **`Recuento.sumar` es `synchronized`.** Comprobado: **sin** `synchronized`, en cinco ejecuciones salió un total de 36 106, 39 974, 34 530, 50 923 y 35 226, en vez de 58 000. `total++` son tres pasos y los hilos se pisan.
 
 **C3.4 · reflexión modelo** (está en la cabecera de `ContarVocales.java`):
+
 - **Sin sincronizar:** condición de carrera; se pierden vocales y el total cambia en cada ejecución.
 - **`volatile` no basta:** da visibilidad, no atomicidad.
 - **Alternativas correctas:** `AtomicInteger` (`incrementAndGet`, sin cerrojo), o que **cada hilo cuente en una variable local y sume una sola vez al final** dentro de un `synchronized`.

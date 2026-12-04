@@ -15,7 +15,7 @@
 ## Normas y puntuación
 
 | Parte | Puntos |
-|---|---|
+| --- | --- |
 | Test · grupo A | 2 |
 | C1 · El mensaje de Hydra | 2,5 |
 | C2 · Operación Guantelete | 2,5 |
@@ -160,11 +160,11 @@ d) No muestra nada hasta que pasan los 5 s y termina la tarea
 ## Soluciones del test
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | a | d | c | c | d | d | d | a | a | b | d | b | d | c | d | d | d | b | d | a |
 
 | Pregunta | Por qué |
-|---|---|
+| --- | --- |
 | 1 | Un método `synchronized` de instancia usa como llave el propio objeto (`this`). Con `new Object()` cada llamada tendría una llave distinta y no protegería nada |
 | 2 | `join()` sin tiempo espera indefinidamente: WAITING. Con tiempo sería TIMED_WAITING |
 | 3 | Bernstein: ninguna escribe lo que la otra lee o escribe. En c) las dos solo leen `a` y escriben variables distintas |

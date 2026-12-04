@@ -3,6 +3,7 @@
 > Copia del proyecto de la profesora con todos los `// TODO` resueltos. Cada clase explica **línea a línea** en sus comentarios lo que hace y por qué. Las respuestas a las preguntas, con salidas reales, están en [`../../ejercicios/soluciones-ejercicios-ut2.md`](../../ejercicios/soluciones-ejercicios-ut2.md). El proyecto vacío, para hacerlo tú, está en [`../../ejercicios/bloque1-4/`](../../ejercicios/bloque1-4/).
 >
 > **Linux y Windows:** el código es el mismo (los hilos los gestiona la JVM). Desde la terminal, dentro de esta carpeta:
+>
 > - Linux: `javac -d out $(find src -name '*.java')` y `java -cp out bloque1.descargas.DescargasConHilos`
 > - Windows (PowerShell): `javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName` y `java -cp out bloque1.descargas.DescargasConHilos`
 >
@@ -19,7 +20,7 @@ En IntelliJ: *File → Open…* y elige la carpeta `bloque1-4`. Necesitas Java 2
 Hay un paquete por ejercicio, con las clases ya creadas **pero sin desarrollar**: los métodos marcados con `// TODO` son los que tienes que programar. Puedes añadir los atributos, métodos y clases que necesites, y decidir cómo se ejecuta cada cosa en su propio hilo.
 
 | Ejercicio | Paquete | Clase con el `main` |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 Descargas | `bloque1.descargas` | `DescargasSecuencial`, `DescargasConHilos` |
 | 1.2 Tarea pesada sin bloquear | `bloque1.tarea_pesada` | `SinHilos`, `ConHilos` (A: `Runnable`), `ConHilosB` (B: `extends Thread`) |
 | 2.1 Estados de un hilo | `bloque2.estados` | `ObservarEstados` |

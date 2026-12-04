@@ -1,3 +1,4 @@
+<!-- markdownlint-disable-file MD036 -->
 # PSP · UT2 · Relación de ejercicios de hilos (bloques 1 a 4)
 
 **Alumno:** José Antonio Pastor Rivera · Programación de Servicios y Procesos · 2º DAM · IES Isidra de Guzmán
@@ -26,7 +27,7 @@ La configuración **«Ejercicio abierto en el editor»** ejecuta directamente la
 
 **Opción 3 · a mano**
 
-```
+```text
 javac -encoding UTF-8 -d out <todas las fuentes de src>
 java -cp out menu.Menu
 ```
@@ -35,7 +36,7 @@ java -cp out menu.Menu
 
 ## El menú
 
-```
+```text
   menu.Menu (proceso padre)
      │  ProcessBuilder + inheritIO()
      ▼
@@ -50,7 +51,7 @@ java -cp out menu.Menu
 ## Organización
 
 | Ejercicio | Paquete | Clase con el `main` |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 Descargas | `bloque1.descargas` | `DescargasSecuencial`, `DescargasConHilos` |
 | 1.2 Tarea pesada | `bloque1.tarea_pesada` | `SinHilos`, `ConHilos` (A: `Runnable`), `ConHilosB` (B: `extends Thread`) |
 | 2.1 Estados | `bloque2.estados` | `ObservarEstados` |
