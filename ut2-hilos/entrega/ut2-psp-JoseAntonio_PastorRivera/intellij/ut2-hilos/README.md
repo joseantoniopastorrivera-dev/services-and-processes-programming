@@ -15,7 +15,7 @@ También se puede ejecutar cada ejercicio por separado con el ▶ que hay junto 
 
 ## El menú
 
-```
+```text
   menu.Menu (proceso padre)
      │  ProcessBuilder + inheritIO()
      ▼
@@ -30,7 +30,7 @@ También se puede ejecutar cada ejercicio por separado con el ▶ que hay junto 
 ## Organización
 
 | Ejercicio | Paquete | Clase con el `main` |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 Descargas | `bloque1.descargas` | `DescargasSecuencial`, `DescargasConHilos` |
 | 1.2 Tarea pesada | `bloque1.tarea_pesada` | `SinHilos`, `ConHilos` (A: `Runnable`), `ConHilosB` (B: `extends Thread`) |
 | 2.1 Estados | `bloque2.estados` | `ObservarEstados` |

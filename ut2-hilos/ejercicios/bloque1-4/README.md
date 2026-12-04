@@ -11,7 +11,7 @@ En IntelliJ: *File → Open…* y elige la carpeta `bloque1-4`. Necesitas Java 2
 Hay un paquete por ejercicio, con las clases ya creadas **pero sin desarrollar**: los métodos marcados con `// TODO` son los que tienes que programar. Puedes añadir los atributos, métodos y clases que necesites, y decidir cómo se ejecuta cada cosa en su propio hilo.
 
 | Ejercicio | Paquete | Clase con el `main` |
-|---|---|---|
+| --- | --- | --- |
 | 1.1 Descargas | `bloque1.descargas` | `DescargasSecuencial`, `DescargasConHilos` |
 | 1.2 Tarea pesada sin bloquear | `bloque1.tarea_pesada` | `SinHilos`, `ConHilos` |
 | 2.1 Estados de un hilo | `bloque2.estados` | `ObservarEstados` |

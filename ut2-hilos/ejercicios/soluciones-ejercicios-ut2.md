@@ -22,7 +22,7 @@
 **Desde la terminal**, dentro de `soluciones/bloque1-4/`:
 
 | | Linux (examen) | Windows (casa, PowerShell) |
-|---|---|---|
+| --- | --- | --- |
 | Compilar todo | `javac -d out $(find src -name '*.java')` | `javac -encoding UTF-8 -d out (Get-ChildItem -Recurse src -Filter *.java).FullName` |
 | Ejecutar uno | `java -cp out bloque1.descargas.DescargasConHilos` | `java -cp out bloque1.descargas.DescargasConHilos` |
 | Ver los hilos de un programa en marcha | `jps` y después `jstack <pid>` (o `top -H -p <pid>`) | `jps` y después `jstack <pid>` (o el Administrador de tareas → Detalles → columna *Subprocesos*) |
@@ -36,7 +36,7 @@
 Los 18 programas se compilaron con `javac -d out $(find src -name '*.java')` y se ejecutaron **dos veces** cada uno en la VM *PSP Ubuntu* (Ubuntu Server 24.04, OpenJDK 21, **2 núcleos**). Resultado: los ejercicios correctos dan lo mismo que en Windows, y los del bloque 3 fallan igual, con otros números.
 
 | Ejercicio | Linux (2 ejecuciones) |
-|---|---|
+| --- | --- |
 | 1.1 Descargas | Secuencial 12,10 / 12,23 s · con hilos **4,01 / 4,00 s** |
 | 1.2 Tarea pesada | 539.777 primos en ~1,7-2,2 s en las tres versiones (los hilos no la aceleran: sirven para **no bloquear** el `main`) |
 | 2.1 Estados | `NEW → RUNNABLE → TIMED_WAITING → RUNNABLE → WAITING → BLOCKED → RUNNABLE → TERMINATED` (igual las dos veces) |
@@ -138,7 +138,7 @@ System.out.printf("Hay %,d primos hasta %,d%n", hiloCalculo.getResultado(), LIMI
 **Lo único que cambia entre A y B es cómo se crea el hilo:**
 
 | | A · `implements Runnable` | B · `extends Thread` |
-|---|---|---|
+| --- | --- | --- |
 | Qué es la clase | Solo la **tarea** | La tarea **y** el hilo |
 | Crear y arrancar | `new Thread(new ContarPrimos(n)).start()` | `new ContarPrimosHilo(n).start()` |
 | Qué se programa | `run()` de la interfaz | `run()` sobrescrito de `Thread` |
@@ -285,7 +285,7 @@ Total real:      50.492.808 €   → informe CORRECTO
 2. **Cómo se pierde un visitante, paso a paso.** `cuenta++` son tres pasos: **leer**, **sumar 1** y **escribir**. Con `cuenta = 41`:
 
    | Paso | Puerta Norte | Puerta Sur | `cuenta` |
-   |---|---|---|---|
+   | --- | --- | --- | --- |
    | 1 | lee 41 | | 41 |
    | 2 | | lee 41 | 41 |
    | 3 | calcula 42 | | 41 |
@@ -334,11 +334,13 @@ Total común (volatile):         29.024.243  → NO cuadra: volatile no hace at�
 
 1. **¿Se vende el número correcto?** **No.** Se venden **más de 100**. Además, `disponibles` termina en valores imposibles: negativo (−3) o **incoherente** (16 entradas quedan habiendo vendido 160).
 2. **¿Qué fragmento lo provoca?** El de `Sala.vender()`:
+
    ```java
    if (disponibles > 0) {   // 1) comprobar
        cobrar();            // 2) tarda 1 ms
        disponibles--;       // 3) actuar
    ```
+
    - **Primer fallo, «comprobar y después actuar»** (*check-then-act*), que no es atómico. Las 4 taquillas comprueban, ven que queda alguna, se ponen a cobrar y **todas** descuentan: 4 entradas vendidas cuando quedaba 1. Así sale el −3.
    - **Segundo fallo:** `disponibles--` tampoco es atómico. Se pierden restas como en el jardín, y por eso pueden quedar 16 entradas con 160 vendidas.
 3. **¿Si cobrar fuera instantáneo, desaparecería?** **No.** Se haría **mucho menos frecuente**, porque la ventana entre comprobar y descontar sería de nanosegundos en vez de 1 ms, pero seguiría existiendo: la comprobación y el descuento siguen siendo pasos separados. Un fallo raro sigue siendo un fallo, y uno más difícil de detectar.
@@ -434,7 +436,7 @@ POR_CUENTA      inicial 10.000 €  final 10.000 €  → cuadra   (65, 64, 66 m
 ## Resumen de herramientas
 
 | Necesito… | Herramienta | Ejercicio |
-|---|---|---|
+| --- | --- | --- |
 | Crear un hilo | `extends Thread` o `implements Runnable` + `new Thread(r)`. Usa `Runnable` si la clase ya hereda de otra | 1.1, 2.4 |
 | Arrancarlo | `start()` (nunca `run()`: eso no crea hilo) | todos |
 | Esperar a que termine | `join()`; con límite, `join(ms)` + `isAlive()` | 1.2, 2.2 |
