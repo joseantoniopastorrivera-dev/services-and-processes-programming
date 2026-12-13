@@ -35,7 +35,7 @@ bash .github/scripts/compile_java.sh
 | --- | --- | --- |
 | `ut0-repaso/` | UT0 Review | Java and streams refresher: exercise list (PDF), streams slides and six solved programs in `ejercicios-resueltos/` |
 | `ut1-procesos/` | UT1 Processes | A parent creates, connects and waits for child processes with `ProcessBuilder`, `Process` and `ProcessHandle` |
-| `ut2-hilos/` | UT2 Threads | Threads share memory, so shared data needs `synchronized`, `Lock` or atomics to avoid race conditions and deadlock |
+| `ut2-hilos/` | UT2 Threads | Threads share memory: `synchronized`, `Lock` and atomics protect shared data from race conditions, and badly nested locks cause deadlock |
 
 <details>
 <summary><b>UT1 Processes in detail</b></summary>
