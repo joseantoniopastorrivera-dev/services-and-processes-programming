@@ -31,7 +31,7 @@ Programación concurrente en Java: procesos, hilos y (más adelante) sockets y s
 - `ut1-procesos/examen/` — `examen-ut1.md`, `ut1-examen-alumno/` y `solucion/` (configuraciones en `.run/`).
 - `ut1-procesos/soluciones/` — soluciones de los ejercicios y tareas de la UT1 (Linux y Windows).
 - `ut2-hilos/apuntes/` — unidad en curso.
-- `ut2-hilos/ejercicios/` — enunciado, proyecto IntelliJ `bloque1-4` de la profesora (paquetes `bloqueN.<ejercicio>`, no tocar) y `soluciones-ejercicios-ut2.md`.
+- `ut2-hilos/ejercicios/` — enunciados (bloques 1-4 y 5-7), proyectos IntelliJ `bloque1-4` y `bloque5-7` de la profesora (paquetes `bloqueN.<ejercicio>`, no tocar) y `soluciones-ejercicios-ut2.md`.
 - `ut2-hilos/examen/` — cuadernillo PDF, `examen-ut2.md` (test con soluciones), `ut2-examen-alumno/` (de la profesora, no tocar) y `solucion/` (paquete `PSP`, configuraciones en `.run/`).
 - `ut2-hilos/soluciones/bloque1-4/` — copia del proyecto con los TODO resueltos y comentados línea a línea.
 

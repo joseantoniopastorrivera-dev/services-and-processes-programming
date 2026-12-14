@@ -57,7 +57,7 @@ bash .github/scripts/compile_java.sh
 | Path | Contents |
 | --- | --- |
 | `apuntes/` | Theory PDF and `resumen-rapido-ut2.md`: summary, exam templates, a 20-question mock test and a bank of 45 questions |
-| `ejercicios/` | Exercise list (`ejercicios-ut2.docx`), the unsolved IntelliJ project `bloque1-4` and `soluciones-ejercicios-ut2.md` |
+| `ejercicios/` | Exercise lists for blocks 1-4 (`ejercicios-ut2.docx`) and 5-7 (`ejercicios-ut2-bloques5-7.docx` and `.pdf`), the unsolved IntelliJ projects `bloque1-4` and `bloque5-7`, and `soluciones-ejercicios-ut2.md` |
 | `soluciones/bloque1-4/` | The 14 solved exercises, explained line by line and identical on Linux and Windows; exercise 1.2 (counting primes) also has a solution B with `extends Thread` (`ConHilosB.java` and `ContarPrimosHilo.java`) |
 | `simulacro-examen/` | Practical mock exam in the UT1 format: brief with solutions (`enunciado-simulacro-ut2.md`), student project with `// TODO` markers (`ut2-simulacro-alumno/`) and its solution (`solucion/`) |
 | `examen/` | The real UT2 exam (23/11/2026): booklet PDF, test transcribed with reasoned answers (`examen-ut2.md`), the student project as handed out (`ut2-examen-alumno/`) and its solution (`solucion/`) |
