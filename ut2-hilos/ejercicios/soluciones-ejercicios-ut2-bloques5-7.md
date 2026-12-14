@@ -51,7 +51,7 @@
 | 7.3 `Restaurante` / `RestauranteMal` | 24 de 24 con semáforos y con cola · mutex primero: bloqueados | Igual |
 | 7.4 `Cocina` | 5.546 / 5.553 ms, los 3 comensales se sirven | 5.561 / 5.573 ms |
 | 7.5 `Feria` | 3 vueltas de 4, 0 errores | Igual |
-| 7.6 `Corrector` | 1 hilo ~7,5 s · 4: ~2 s · 8: ~1,1 s · 40: ~0,3 s · siempre 39 corregidas, 23 aprobadas, media 5,23 | Mismos resultados, tiempos parecidos |
+| 7.6 `Corrector` | 1 hilo ~7,6 s · 4: ~2 s · 8: ~1,1 s · 40: ~0,3 s · siempre 39 corregidas, 23 aprobadas, media 5,23 | Mismos resultados, tiempos parecidos |
 | 7.7 `Carrera` | Meta cerrada, falta 1 (Fran), clasificación de 5 | Igual |
 | 7.8 `Excursion` | 3 anuncios de etapa · con Leo: barrera rota y excursión suspendida | Igual |
 
@@ -141,7 +141,7 @@ No terminan: no paran de reintentar, pero no avanzan (livelock)
 
 2. **¿Qué condición rompe `tryLock` con tiempo?** La **retención y espera**: si a los 50 ms no consigue la segunda estantería, el robot **suelta la primera**. Ya nadie espera para siempre con algo cogido. (Aquí no vale ordenar porque el enunciado lo prohíbe: es el ejercicio de la otra técnica.)
 3. **¿Por qué el `unlock()` va en un `finally`?** Para que la estantería se suelte **siempre**: al terminar bien, al fallar el `tryLock` de la segunda o si salta una `InterruptedException` en el `sleep`. Si un robot se quedara una estantería al reintentar, los otros dos no podrían cogerla nunca y volvería el interbloqueo, ahora con reintentos infinitos. Además, como `ReentrantLock` es reentrante, al volver a hacer `tryLock` el mismo robot sumaría un segundo nivel de bloqueo que nunca soltaría del todo.
-4. **Ampliación: sin la espera al azar.** No terminan en 3 s: hacen unos 40 reintentos cada uno y solo 1-3 movimientos. **No es un interbloqueo**: los hilos no están parados (estado `TIMED_WAITING`/`RUNNABLE`, sueltan y vuelven a coger), pero se estorban de forma simétrica y **no avanzan**. Es un **livelock** (bloqueo activo): como dos personas que se apartan a la vez hacia el mismo lado en un pasillo. La espera al azar rompe la simetría: uno reintenta antes y consigue las dos.
+4. **Ampliación: sin la espera al azar.** No terminan en 3 s: hacen unos 40 reintentos cada uno y solo 1-3 movimientos. **No es un interbloqueo**: los hilos no están parados (estado `TIMED_WAITING`/`RUNNABLE`, sueltan y vuelven a coger), pero se estorban de forma simétrica y **apenas avanzan** (1-3 movimientos de 10 en 3 s). Es un **livelock** (bloqueo activo): como dos personas que se apartan a la vez hacia el mismo lado en un pasillo. La espera al azar rompe la simetría: uno reintenta antes y consigue las dos.
 
 ---
 
@@ -200,7 +200,7 @@ OK: se han comido todos los platos y la cinta ha quedado vacía
 
    `notifyAll()` despierta a **todos** los que esperan, pero solo el primero encuentra lo que esperaba. Con `if`, los demás **no vuelven a comprobar** la condición al despertar: un cliente coge de una cinta vacía (`null`, −1 platos) y un cocinero pone en una cinta llena (6/5), **pisando** un plato que nadie se ha comido. Además, Java permite **despertares espurios**: `wait()` puede volver sin que nadie haya avisado. Por eso siempre `while`.
 3. **`notify()` en vez de `notifyAll()`.** En las pruebas salió bien, pero puede fallar. Cocineros y clientes esperan en el **mismo objeto** (la cinta). `notify()` despierta a **uno cualquiera**: si un cocinero que acaba de poner despierta a **otro cocinero** (que vuelve a dormirse porque sigue llena) en vez de a un cliente, el aviso se pierde. Puede llegarse a que todos duerman esperando un aviso que nadie dará. `notify()` solo es seguro cuando todos los que esperan esperan **lo mismo** y cualquiera puede seguir.
-4. **¿Por qué el recuento final no necesita `synchronized`?** Cada `comidos` lo escribe **un solo hilo** (su cliente), así que no hay carrera. Y el main lo lee **después de `join()`**, que garantiza que ve todo lo que hizo el hilo terminado (relación *happens-before*).
+4. **¿Por qué el recuento final no necesita `synchronized`?** Cada `comidos` lo escribe **un solo hilo** (su cliente), así que no hay carrera. Y el main lo lee **después de `join()`**, que garantiza que ve todo lo que hizo el hilo terminado (relación *happens-before*). Ojo: eso vale si el hilo **ha terminado**. `Restaurante` espera con tiempo límite para las copias que se bloquean, y en ese caso (`¡FALLO!`) el recuento de un cliente vivo puede estar desactualizado.
 
 ### 6.3 · Ping-pong
 
@@ -264,6 +264,8 @@ Espera máxima del profesor: 360 ms
 1. **¿Por qué leer y escribir no van dentro de un método `synchronized`?** Porque `synchronized` deja entrar a **uno solo**: los alumnos leerían de uno en uno y se perdería lo que pide el enunciado, que **varios lean a la vez**. Por eso el cerrojo solo se usa para **decidir quién entra** (`empezarLeer`, `empezarEscribir`) y apuntarlo; la lectura en sí ocurre fuera, con el cerrojo libre.
 2. **¿Cuánto espera el profesor en la primera versión?** **Más de 2,2 s** (entre 2.265 y 2.425 ms en las cuatro ejecuciones) para el primer apunte. Mientras quede **algún** alumno leyendo, el profesor no entra, y los alumnos se van turnando y nunca dejan la pizarra vacía; solo escribe cuando casi han terminado todos. Es **inanición** (*starvation*): el hilo no está bloqueado para siempre, pero otros le quitan el recurso una y otra vez.
 3. **Ampliación.** Ahora espera **unos 320-370 ms**: lo justo para que acaben los alumnos que **ya estaban** leyendo (una lectura dura 200-400 ms). El inconveniente de dar **siempre** preferencia al escritor es el problema contrario: si hubiera muchos escritores seguidos, serían los **lectores** los que pasarían hambre. Las soluciones justas alternan (por ejemplo, un `ReentrantReadWriteLock` justo).
+
+> **Límite de la comprobación «Errores»:** `anotar()`, que ya venía hecho, pone `escribiendoAhora = escribe` en cada llamada, también en las de los lectores. Por eso solo detecta que el profesor **empiece a escribir con alumnos dentro**; un alumno que empezara a leer durante una escritura no se contaría. El «0 errores» confirma la mitad del requisito; la otra mitad la garantiza el `while (escribiendo) wait();` de `empezarLeer()`.
 
 ---
 
@@ -445,7 +447,7 @@ Atracción cerrada. Errores (subir con el vagón en marcha): 0
 La nota media se puede comprobar: las 39 notas `(examen * 7) % 11` suman 204, y 204 / 39 = 5,23.
 
 1. **¿Por qué `Callable` y no `Runnable`?** Porque la corrección **devuelve un resultado** (la nota) y **puede lanzar una excepción comprobada**. `Runnable.run()` es `void` y no puede lanzar `InterruptedException`; `Callable<Integer>.call()` devuelve un `Integer` y declara `throws Exception`.
-2. **Hilos y tiempos.** Cada grupo crea **exactamente** los hilos que se le piden (1, 4, 8 y 40; se ve en «hilos distintos») y los **reutiliza** para todas las tareas. Tarda unos 40 × 200 ms / N: **7,6 s**, **2 s**, **1,1 s** y **0,3 s**. Con 40 hilos tarda tan poco porque corregir es una **espera** (`sleep`): los hilos dormidos no usan CPU, así que pueden esperar los 40 a la vez. Si corregir fuera un **cálculo**, con 12 núcleos no se ganaría nada con más de 12 hilos: los demás tendrían que turnarse en la CPU, y crear y cambiar de hilo añade coste.
+2. **Hilos y tiempos.** Cada grupo crea **exactamente** los hilos que se le piden (1, 4, 8 y 40; se ve en la columna «hilos») y los **reutiliza** para todas las tareas. Tarda unos 40 × 200 ms / N: **7,6 s**, **2 s**, **1,1 s** y **0,3 s**. Con 40 hilos tarda tan poco porque corregir es una **espera** (`sleep`): los hilos dormidos no usan CPU, así que pueden esperar los 40 a la vez. Si corregir fuera un **cálculo**, con 12 núcleos no se ganaría nada con más de 12 hilos: los demás tendrían que turnarse en la CPU, y crear y cambiar de hilo añade coste.
 3. **¿Cómo llega al main la excepción del 13?** La lanza `call()` en un hilo del grupo; el grupo **la captura** y la guarda en el `Future` de ese examen. Cuando el main hace `f.get()`, recibe una **`ExecutionException`** que la envuelve, y `getCause()` devuelve la `IllegalStateException` original. Las demás tareas no se enteran y se corrigen igual.
 4. **¿Y si se olvida `shutdown()`?** El programa **no termina**: los hilos del grupo no son *daemon* y se quedan esperando tareas nuevas para siempre. Comprobado con un programa de prueba que hace un `submit()` sin `shutdown()`: imprime el resultado y sigue vivo hasta que se mata.
 
@@ -477,7 +479,7 @@ Clasificación:
 3. **¿Vale el mismo `CountDownLatch` para una segunda carrera?** **No**: un `CountDownLatch` **no se puede reiniciar**. Cuando llega a 0, se queda abierto para siempre y todos los `await()` posteriores pasan sin esperar: en la segunda carrera saldrían todos sin señal. Habría que crear uno nuevo, o usar una `CyclicBarrier`, que sí se reinicia.
 4. **¿Y con un `ArrayList` y un `int` normales?** `puesto++` no es atómico: dos corredores que llegan a la vez pueden leer el mismo valor y recibir **el mismo puesto**, o saltarse uno. Y `ArrayList.add()` a la vez desde dos hilos puede **perder** un corredor, dejar un hueco `null` o lanzar `ArrayIndexOutOfBoundsException` al crecer el array interno. Aquí, con 6 corredores separados por milisegundos, sería raro verlo, pero el código sería incorrecto.
 
-> **FYI:** el puesto y la inserción en la cola son dos operaciones atómicas distintas. Si dos corredores llegaran en el mismo instante, la cola podría tener «3.º» antes que «2.º». Los puestos seguirían siendo únicos y correctos, solo cambiaría el orden en que se imprimen.
+> **FYI:** el puesto y la inserción en la cola son dos operaciones atómicas distintas. Si dos corredores llegaran en el mismo instante, la cola podría tener «3.º» antes que «2.º». Los puestos seguirían siendo únicos, pero se reparten **al apuntarse**, no por el tiempo medido: si el planificador retrasa a un corredor más rápido, podría recibir un puesto peor.
 
 ### 7.8 · La excursión
 

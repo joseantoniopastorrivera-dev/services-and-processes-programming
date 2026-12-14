@@ -29,9 +29,12 @@ public class PizarraTurnoProfesor extends Pizarra {
             while (escribiendo || lectores > 0) {           // espera solo a que acaben los que ya leían
                 wait();
             }
-        } finally {
-            escritoresEsperando--;          // en finally: si lo interrumpen, no deja a los alumnos fuera
+        } catch (InterruptedException e) {
+            escritoresEsperando--;          // si lo interrumpen, deja de cerrar el paso...
+            notifyAll();                    // ...y despierta a los alumnos que esperaban en la puerta
+            throw e;
         }
+        escritoresEsperando--;              // ya puede escribir: deja de contar como «esperando»
         escribiendo = true;
     }
 

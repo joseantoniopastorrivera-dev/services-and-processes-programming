@@ -31,7 +31,7 @@ public class Restaurante {
         int preparados = cocineros.length * Cocinero.PLATOS;
         int comidos = 0;
         for (Cliente c : clientes) {
-            comidos += c.getComidos();  // sin synchronized: cada contador es de un hilo y ya ha terminado (join)
+            comidos += c.getComidos();  // cada contador es de un hilo; si ha terminado, join() garantiza ver su valor
         }
         System.out.println("Preparados: " + preparados + " · comidos: " + comidos
                 + " · quedan en la cinta: " + cinta.getCuantos());

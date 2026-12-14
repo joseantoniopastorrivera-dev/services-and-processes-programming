@@ -24,7 +24,11 @@ public class Clasificacion {
         llegadas.add(String.format("%d.º %-6s %.2f s", puesto, corredor, ms / 1000.0));
     }
 
-    /** Muestra la clasificación por orden de llegada. */
+    /**
+     * Muestra la clasificación por orden de apunte. Pedir el puesto y añadir a la cola son dos
+     * pasos atómicos distintos: si dos corredores se apuntan en el mismo instante, «3.º» podría
+     * salir antes que «2.º». Los puestos son únicos, pero se reparten al apuntarse, no por el tiempo.
+     */
     public void mostrar() {
         for (String linea : llegadas) {             // el iterador de la cola no falla aunque alguien añada
             System.out.println("  " + linea);
