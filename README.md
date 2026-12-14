@@ -57,8 +57,9 @@ bash .github/scripts/compile_java.sh
 | Path | Contents |
 | --- | --- |
 | `apuntes/` | Theory PDF and `resumen-rapido-ut2.md`: summary, exam templates, a 20-question mock test and a bank of 45 questions |
-| `ejercicios/` | Exercise lists for blocks 1-4 (`ejercicios-ut2.docx`) and 5-7 (`ejercicios-ut2-bloques5-7.docx` and `.pdf`), the unsolved IntelliJ projects `bloque1-4` and `bloque5-7`, and `soluciones-ejercicios-ut2.md` |
+| `ejercicios/` | Exercise lists for blocks 1-4 (`ejercicios-ut2.docx`) and 5-7 (`ejercicios-ut2-bloques5-7.docx` and `.pdf`), the unsolved IntelliJ projects `bloque1-4` and `bloque5-7`, and the answers with real outputs (`soluciones-ejercicios-ut2.md` and `soluciones-ejercicios-ut2-bloques5-7.md`) |
 | `soluciones/bloque1-4/` | The 14 solved exercises, explained line by line and identical on Linux and Windows; exercise 1.2 (counting primes) also has a solution B with `extends Thread` (`ConHilosB.java` and `ContarPrimosHilo.java`) |
+| `soluciones/bloque5-7/` | The 15 solved exercises of blocks 5-7 (deadlock, `wait()`/`notifyAll()`, semaphores, thread pools, `CountDownLatch` and `CyclicBarrier`) with their extensions, plus the deliberately broken copies the questions ask for, run on Linux and Windows |
 | `simulacro-examen/` | Practical mock exam in the UT1 format: brief with solutions (`enunciado-simulacro-ut2.md`), student project with `// TODO` markers (`ut2-simulacro-alumno/`) and its solution (`solucion/`) |
 | `examen/` | The real UT2 exam (23/11/2026): booklet PDF, test transcribed with reasoned answers (`examen-ut2.md`), the student project as handed out (`ut2-examen-alumno/`) and its solution (`solucion/`) |
 | `entrega/` | UT2 submission: an IntelliJ version, a VS Code version with a menu to pick the exercise, and the answers PDF |
