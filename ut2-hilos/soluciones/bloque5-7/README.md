@@ -17,7 +17,7 @@ En IntelliJ: *File → Open…* y elige la carpeta `bloque5-7`. Necesitas Java 2
 
 ## Cómo está organizado
 
-Hay un paquete por ejercicio, con las clases ya creadas. Los métodos marcados con `// TODO` son los que tienes que programar; puedes añadir los atributos, métodos y clases que necesites. Las clases marcadas como **YA HECHA** no hace falta modificarlas.
+Hay un paquete por ejercicio. En esta copia, todos los `// TODO` del enunciado están resueltos; las clases marcadas como **YA HECHA** son las de la profesora, sin cambios.
 
 | Ejercicio | Paquete | Clase con el `main` | Tienes que programar |
 | --- | --- | --- | --- |
@@ -37,6 +37,6 @@ Hay un paquete por ejercicio, con las clases ya creadas. Los métodos marcados c
 | 7.7 La carrera | `bloque7.carrera` | `Carrera` | `Clasificacion`, `Corredor`, `Carrera` |
 | 7.8 La excursión | `bloque7.excursion` | `Excursion` (ya hecha) | `Recuento`, `Senderista` |
 
-Mientras no completes los `// TODO`, los programas que ya están hechos no funcionarán bien (algunos se quedarán esperando para siempre, y `Copisteria` no termina a propósito): páralos con el botón rojo de IntelliJ.
+`Copisteria` no termina a propósito (es el interbloqueo del 5.1): páralo con el botón rojo de IntelliJ. Las copias «mal a propósito» que se quedan bloqueadas tienen un tiempo límite y terminan solas.
 
 Ejecuta cada programa **varias veces**: con hilos, que salga bien una vez no demuestra que esté bien.
