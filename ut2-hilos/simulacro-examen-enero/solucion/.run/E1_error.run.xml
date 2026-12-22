@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="E1 · Pasteleria 0 (error de argumentos)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="PSP.e1.Pasteleria" />
+    <module name="UT2_Simulacro_Enero" />
+    <option name="PROGRAM_PARAMETERS" value="0" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

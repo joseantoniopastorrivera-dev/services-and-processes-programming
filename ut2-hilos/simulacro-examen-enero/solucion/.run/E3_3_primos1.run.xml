@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="E3.3 · Primos 2000000 1 (un solo hilo)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="PSP.e3.paralelizacion.Primos" />
+    <module name="UT2_Simulacro_Enero" />
+    <option name="PROGRAM_PARAMETERS" value="2000000 1" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

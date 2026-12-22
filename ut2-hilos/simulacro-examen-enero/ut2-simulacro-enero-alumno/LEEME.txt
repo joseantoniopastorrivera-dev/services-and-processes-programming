@@ -1,0 +1,44 @@
+SIMULACRO EXAMEN UT2 (HILOS) · ENERO
+====================================
+
+CÓMO ABRIRLO EN INTELLIJ
+1. Copia la carpeta ut2-simulacro-enero-alumno a otro sitio (así no tocas el original).
+2. En IntelliJ: File > Open... y selecciona esa carpeta (la que contiene este fichero).
+3. Si aparece el aviso "Project JDK is not defined", "Setup SDK" o "JDK ... is missing",
+   pulsa en él y elige tu JDK (versión 11 o superior).
+
+CLASES QUE TIENES QUE COMPLETAR (tienen un // TODO)
+  Paquete PSP.e1 (ejercicio E1 · Pastelería, wait/notifyAll, 3,5 puntos):
+    Mostrador           Ejercicio E1.1
+    Pastelero           Ejercicio E1.2
+    Cliente             YA ESTÁ HECHA: no la modifiques
+    Pasteleria          Ejercicio E1.3 y E1.4 (reflexión en el comentario inicial)
+  Paquete PSP.e2 (ejercicio E2 · ITV, semáforos, 3,5 puntos):
+    Estacion            Ejercicio E2.1
+    Coche               Ejercicio E2.2
+    Encargado           YA ESTÁ HECHA: no la modifiques
+    ITV                 Ejercicio E2.3 y E2.4 (reflexión en el comentario inicial)
+  Paquete PSP.e3 (ejercicio E3 · hilos, 3 puntos):
+    sincronizacion      Marcador, Puerta, Estadio          Ejercicio E3.1
+    dependencias        Paso, Receta                       Ejercicio E3.2
+    paralelizacion      ContadorPrimos, Primos             Ejercicio E3.3
+
+CONFIGURACIONES DE EJECUCIÓN (desplegable junto al botón de ejecutar)
+  E1 · Pasteleria 3
+  E1 · Pasteleria 1 (mostrador mínimo)
+  E1 · Pasteleria 0 (error de argumentos)
+  E2 · ITV 8 3
+  E2 · ITV 6 1 (una sola línea)
+  E2 · ITV 30 2 (error de argumentos)
+  E3.1 · Estadio (sincronización)
+  E3.2 · Receta (dependencias)
+  E3.3 · Primos 2000000 4 (paralelización)
+  E3.3 · Primos 2000000 1 (un solo hilo)
+
+IMPORTANTE
+- El proyecto compila en la carpeta bin.
+- Ejecuta cada programa varias veces: con hilos, que salga bien una vez
+  no demuestra que esté bien.
+
+ENTREGA
+- Un zip Apellidos_Nombre.zip con el proyecto completo, SIN la carpeta bin.
