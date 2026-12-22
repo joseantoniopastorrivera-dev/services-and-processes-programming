@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="E3.1 · Estadio (sincronización)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="PSP.e3.sincronizacion.Estadio" />
+    <module name="UT2_Simulacro_Enero" />
+    <option name="PROGRAM_PARAMETERS" value="" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
