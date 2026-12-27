@@ -7,3 +7,6 @@ guia-defensa-*.md
 
 # Zip de entrega generado (se rehace desde ut2-hilos/entrega/ut2-psp-JoseAntonio_PastorRivera/)
 ut2-hilos/entrega/*.zip
+
+# Estado de la ventana de IntelliJ, propio de cada equipo
+**/.idea/workspace.xml
