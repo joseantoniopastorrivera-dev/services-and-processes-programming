@@ -262,7 +262,7 @@ try {
 }
 ```
 
-- **Tres semáforos, tres papeles:** `Semaphore(0)` para dar una **señal** (orden entre hilos), `Semaphore(N)` para un **recurso limitado** y `Semaphore(1)` como **cerrojo**.
+- **Para qué sirve cada semáforo:** `Semaphore(0)` para dar una **señal** (orden entre hilos), `Semaphore(N)` para un **recurso limitado** y `Semaphore(1)` como **cerrojo**.
 - **El torniquete** resuelve «no se sabe cuántos coches llegarán». Con `apertura.release(numCoches)` habría que pasarle ese número a la estación; con el torniquete, un solo permiso va pasando de mano en mano.
 - **El `try` empieza después del `acquire()`**, no antes: si el `acquire()` se interrumpe, el coche no tiene línea y no debe devolver ninguna (si lo hiciera, el semáforo tendría un permiso de más y entrarían N+1 coches).
 - **El `mutex` también va con `try`/`finally`.** Un `Semaphore(1)` no se libera solo como `synchronized`: si salta una excepción entre `acquire()` y `release()`, nadie más entra nunca.
