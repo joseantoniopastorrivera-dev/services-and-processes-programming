@@ -418,7 +418,7 @@ D: false
 2. `flush()` **envía** las tres líneas que había en el búfer, pero **deja el flujo abierto**: `sort` no recibe EOF y sigue esperando por si llegan más.
 3. Cambiar **`pw.flush();`** por **`pw.close();`** (cerrar envía lo pendiente y además manda el EOF). Saldría `kiwi`, `manzana`, `pera` y `Código: 0`.
 
-> ⚠️ **Error típico:** crear el `PrintWriter` con autoflush, `new PrintWriter(p.getOutputStream(), true)`. **No arregla nada**: es otro `flush()` (después de cada `println`), y sigue sin haber EOF. El problema no es enviar los datos, es **cerrar** el canal.
+> ⚠️ **Error típico:** crear el `PrintWriter` con autoflush, `new PrintWriter(p.getOutputStream(), true)`. **No arregla nada**: es otro `flush()` (después de cada `println`), y sigue sin haber EOF. Lo que hace falta es **cerrar** el canal.
 
 **B3 · `waitFor()` antes de leer**
 
