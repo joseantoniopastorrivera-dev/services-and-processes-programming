@@ -223,7 +223,7 @@ PING PONG PING PONG ... (20 golpes)
 Terminado: 20 de 20 golpes
 ```
 
-1. **¿Por qué no basta un `sleep()`?** `sleep()` no garantiza ningún orden: el planificador puede retrasar un hilo más de lo previsto (carga del sistema, más hilos que núcleos), y el orden saldría bien casi siempre, pero no siempre. Además, haría el programa lento a propósito. Con un **turno compartido** el orden está garantizado por la lógica, no por el reloj.
+1. **¿Por qué no basta un `sleep()`?** `sleep()` no garantiza ningún orden: el planificador puede retrasar un hilo más de lo previsto (carga del sistema, más hilos que núcleos), y el orden saldría bien casi siempre, pero no siempre. Además, haría el programa lento a propósito. Con un **turno compartido** el orden está garantizado y no depende de los tiempos.
 2. **¿Qué guarda la mesa?** De quién es el **turno** (0, 1, 2…) y **cuántos jugadores** hay. `pasarTurno()` hace `turno = (turno + 1) % jugadores`: el módulo vuelve a 0 después del último, así que sirve para 2, 3 o N jugadores sin cambiar `Jugador`. Y avisa con `notifyAll()` porque solo uno de los que esperan es el del turno.
 3. **Ampliación: `notify()` con tres y con dos.** Con **tres**, TIC pasa el turno a TAC, pero `notify()` despierta a uno cualquiera: si despierta a TOC, este ve que no es su turno y vuelve a dormirse, y TAC no se entera nunca. Todos acaban en `wait()`: se atascó tras 1 golpe en 3 de 4 ejecuciones (en Windows, una vez tuvo suerte y terminó). Con **dos** funciona siempre: cuando PING avisa, el único que puede estar esperando es PONG, que es justo aquel a quien le toca.
 
@@ -296,7 +296,7 @@ Permisos libres al final: 3
 Con el semáforo normal, el orden de entrada **no** sigue el de llegada (llegan 1, 4, 6, 2, 7, 8, 3, 5 y entran 1, 4, 6, 2, 8, 3, 7, 5). Con el justo, entran en el mismo orden en que piden el probador.
 
 1. **¿Por qué `release()` en un `finally` y `acquire()` fuera del `try`?** El `finally` garantiza que el probador se **devuelve siempre**, aunque el cliente sea interrumpido mientras se prueba la ropa. Si no, el semáforo perdería un permiso para siempre y la tienda funcionaría con 2 probadores. El `acquire()` va **fuera** porque, si lanza `InterruptedException`, el cliente **no ha cogido** ningún probador: si estuviera dentro del `try`, el `finally` haría un `release()` de un permiso que no tenía y crearía un probador de más.
-2. **¿Y con `wait()`/`notifyAll()`?** Habría que programar a mano un contador de probadores libres en una clase con métodos `synchronized`: `coger()` con `while (libres == 0) wait(); libres--;` y `soltar()` con `libres++; notifyAll();`. Eso es justo lo que el `Semaphore` ya trae hecho y probado: menos código, menos errores (`if` en vez de `while`, `notifyAll()` olvidado), y la opción de ser justo con un parámetro.
+2. **¿Y con `wait()`/`notifyAll()`?** Habría que programar a mano un contador de probadores libres en una clase con métodos `synchronized`: `coger()` con `while (libres == 0) wait(); libres--;` y `soltar()` con `libres++; notifyAll();`. El `Semaphore` ya trae todo eso hecho y probado: se escribe menos código, se evitan errores (`if` en vez de `while`, `notifyAll()` olvidado) y se puede hacer justo con un parámetro.
 3. **Un `acquire()` y dos `release()` sobre `Semaphore(3)`:**
 
    ```text
