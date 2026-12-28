@@ -198,7 +198,7 @@ while ((linea = br.readLine()) != null)   // null = el hijo ha cerrado su salida
     System.out.println("[HIJO] " + linea);
 ```
 
-Cada pieza tiene su papel:
+Qué hace cada clase:
 
 - `InputStream` lee **bytes** (`read()` devuelve de 0 a 255, o −1 al final).
 - `InputStreamReader` convierte los bytes en **caracteres**.
@@ -463,7 +463,7 @@ while ((linea = br.readLine()) != null) System.out.println(linea);   // se queda
 System.out.println("Código: " + p.waitFor());
 ```
 
-- **El problema no es el `flush()`, es que falta el `close()`.** `flush()` envía las palabras, pero deja el canal abierto.
+- **Falta el `close()`.** El `flush()` envía las palabras, pero deja el canal abierto.
 - `sort` no puede ordenar hasta tener **todas** las líneas, y solo sabe que las tiene todas cuando recibe el **fin de la entrada** (EOF). Eso ocurre al **cerrar el flujo** (`pw.close()`). Mientras tanto no escribe nada.
 - El padre está bloqueado en `readLine()` esperando una salida que no llega, y `sort` está bloqueado esperando más entrada: **interbloqueo**.
 - **Arreglo:** cambiar `pw.flush()` por `pw.close()`. Entonces sale `kiwi`, `manzana`, `pera` y `Código: 0`.
@@ -487,7 +487,7 @@ System.out.println(lineas + " líneas, código " + codigo);
 - El padre espera a que el hijo termine; el hijo espera a que el padre lea. **Interbloqueo** (*deadlock*).
 - **Arreglo:** mover `int codigo = p.waitFor();` **después** del bucle de lectura, justo antes del `println` (regla de oro: primero leer, después esperar).
 
-> ⚠️ **No es un problema de tiempo de procesamiento.** No es que «100 000 líneas tarden más»: es que ninguno de los dos puede avanzar, por mucho que se espere. Esa respuesta (por «tiempo») no puntúa.
+> ⚠️ **Responder que «100 000 líneas tardan más» no puntúa.** No es un problema de tiempo de procesamiento: ninguno de los dos puede avanzar, por mucho que se espere.
 
 ---
 
