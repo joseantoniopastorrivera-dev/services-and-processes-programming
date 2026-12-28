@@ -230,7 +230,7 @@ Total de la flota: 116 km
 1. **¿Cómo trabaja cada taxi en su hilo? ¿Por qué no de la otra forma?** `Taxi extends Vehiculo implements Runnable`, y en `Flota` cada taxi se pasa a un `new Thread(taxi)`. **No puede** extender `Thread` porque ya extiende `Vehiculo`, y Java **no permite herencia múltiple de clases**. `Vehiculo` no se puede modificar, así que tampoco se le puede hacer extender `Thread`. Una clase sí puede extender una clase **e** implementar interfaces a la vez. Por eso `Runnable` es la forma más flexible.
 2. **¿Cómo calculas el total? ¿Problema con un contador compartido?**
    - Cada taxi suma **solo en su propio** `kmRecorridos` mientras trabaja: no comparten nada. El main espera a todos con `join()` y **después** suma los tres.
-   - Con un **único contador compartido**, `total += km` **no es atómico**: son tres pasos, leer, sumar y escribir. Dos taxis podrían leer el mismo valor y uno de los dos km se **perdería**. Es una **condición de carrera**, justo la que aparece en el bloque 3 (el jardín). Aquí sería rara, porque hay pocas sumas muy separadas en el tiempo, pero **posible**, y que sea rara no la hace correcta.
+   - Con un **único contador compartido**, `total += km` **no es atómico**: son tres pasos, leer, sumar y escribir. Dos taxis podrían leer el mismo valor y uno de los dos km se **perdería**. Es una **condición de carrera**, justo la que aparece en el bloque 3 (el jardín). Aquí sería rara, porque hay pocas sumas muy separadas en el tiempo, pero **posible**, así que el código sería incorrecto.
 
 ---
 
@@ -295,7 +295,7 @@ Total real:      50.492.808 €   → informe CORRECTO
 
    Es una **condición de carrera**, y `cuenta++` es la **sección crítica** sin proteger. El planificador puede quitar la CPU a un hilo **entre** cualquiera de esos pasos, o los dos hilos pueden ejecutarse **a la vez** en dos núcleos.
 3. **Compartir de otra forma.** Con un atributo **`static`** (`PuertaContadorEstatico.visitantes`): pertenece a la clase y es **uno solo** para todas las puertas. **El resultado no cambia**: siguen perdiéndose visitantes, porque el problema no es **cómo** se comparte el dato sino que `++` **no es atómico**.
-4. **Con muchos menos visitantes (1.000):** sale **siempre bien**. Cada puerta tarda microsegundos, así que la primera **termina antes de que la segunda empiece** (crear y arrancar un hilo cuesta más que contar hasta 1.000), y nunca coinciden. **No** significa que sea correcto: el fallo sigue ahí, solo que es muy improbable. Por eso los fallos de concurrencia son tan peligrosos: pasan las pruebas pequeñas y aparecen en producción.
+4. **Con muchos menos visitantes (1.000):** sale **siempre bien**. Cada puerta tarda microsegundos, así que la primera **termina antes de que la segunda empiece** (crear y arrancar un hilo cuesta más que contar hasta 1.000), y nunca coinciden. Eso **no** significa que sea correcto: el fallo sigue ahí, aunque es muy improbable. Así es como los fallos de concurrencia pasan las pruebas pequeñas y aparecen en producción.
 
 ### 3.3 · El vigilante
 
@@ -343,7 +343,7 @@ Total común (volatile):         29.024.243  → NO cuadra: volatile no hace at�
 
    - **Primer fallo, «comprobar y después actuar»** (*check-then-act*), que no es atómico. Las 4 taquillas comprueban, ven que queda alguna, se ponen a cobrar y **todas** descuentan: 4 entradas vendidas cuando quedaba 1. Así sale el −3.
    - **Segundo fallo:** `disponibles--` tampoco es atómico. Se pierden restas como en el jardín, y por eso pueden quedar 16 entradas con 160 vendidas.
-3. **¿Si cobrar fuera instantáneo, desaparecería?** **No.** Se haría **mucho menos frecuente**, porque la ventana entre comprobar y descontar sería de nanosegundos en vez de 1 ms, pero seguiría existiendo: la comprobación y el descuento siguen siendo pasos separados. Un fallo raro sigue siendo un fallo, y uno más difícil de detectar.
+3. **¿Si cobrar fuera instantáneo, desaparecería?** **No.** Se haría **mucho menos frecuente**, porque la ventana entre comprobar y descontar sería de nanosegundos en vez de 1 ms, pero seguiría existiendo: la comprobación y el descuento siguen siendo pasos separados. Además, al ser más raro, costaría más detectarlo.
 
 ---
 
@@ -381,7 +381,7 @@ Reserva + cobro fuera (P3)  vendidas/quedan: 100/0 ×5                          
 **Solución principal:** `SalaSincronizada`, con `public synchronized boolean vender()`. Comprobar, cobrar y descontar se hacen **enteros** con el cerrojo de la sala.
 
 1. **¿Funciona proteger solo el descuento?** **No.** Hay sesiones con 102 y 103 vendidas y −3 en la sala. Proteger `disponibles--` arregla las **restas perdidas** (ya no salen cosas como «quedan 16»), pero la **comprobación** `if (disponibles > 0)` sigue fuera. Las cuatro taquillas pueden ver «queda 1», y las cuatro descuentan, eso sí ordenadamente, hasta −3. **La sección crítica es comprobar + descontar juntos**, no solo el descuento.
-2. **¿A qué se debe la diferencia de tiempo?** La versión sin corregir tarda unos **44 ms**, y la sincronizada unos **131 ms**, unas 3 veces más. Con `synchronized`, mientras una taquilla **cobra** (1 ms) tiene el cerrojo y las otras tres **esperan**: las 100 ventas se hacen **de una en una**, unos 100 ms en total. Sin protección, las 4 cobraban a la vez (incorrectamente). Es el precio de la exclusión mutua.
+2. **¿A qué se debe la diferencia de tiempo?** La versión sin corregir tarda unos **44 ms**, y la sincronizada unos **131 ms**, unas 3 veces más. Con `synchronized`, mientras una taquilla **cobra** (1 ms) tiene el cerrojo y las otras tres **esperan**: las 100 ventas se hacen **de una en una**, unos 100 ms en total. Sin protección, las 4 cobraban a la vez (incorrectamente).
 3. **Ampliación: reducir lo que se hace dentro.** `SalaConReserva` comprueba y **reserva** (descuenta) dentro de un `synchronized` mínimo, que es instantáneo, y **cobra fuera**. Nunca vende de más, porque la entrada se descuenta en el mismo bloque en que se comprueba, y las cuatro taquillas cobran a la vez: **34 ms**, tan rápido como sin proteger. Si el cobro pudiera fallar, se devolvería la entrada con otro `synchronized { disponibles++; }`.
 
 > **Regla de oro:** la sección crítica debe ser **lo más pequeña posible** pero **contener entera** la operación que tiene que ser indivisible. Nunca hagas esperas (cobros, E/S, `sleep`) con el cerrojo cogido si puedes evitarlo.
